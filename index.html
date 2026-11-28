@@ -3,88 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17243a">
-  <meta name="description" content="《当AGI来敲门》配套网站：认识这本书，阅读出版后的补充与回看，参与勘误和讨论。">
-  <title>当AGI来敲门｜书籍介绍与后续更新</title>
+  <meta name="theme-color" content="#f6f8fb">
+  <meta name="description" content="《当AGI来敲门》配套网站：认识这本书，试读前言、目录与三个部分的选篇，参与出版后的补充与讨论。">
+  <title>当AGI来敲门｜图书介绍与选读</title>
   <style>
-    :root { color-scheme: light; --ink:#17243a; --muted:#5b6879; --paper:#f7f8f7; --line:#d9e0e2; --blue:#235e83; --accent:#bb663f; font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    :root { --ink:#172855; --blue:#344b92; --pale:#f2f5fa; --line:#dce4f0; --muted:#53617c; font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--paper); color:var(--ink); font-size:17px; line-height:1.8; }
+    body { margin:0; background:#fff; line-height:1.75; font-size:16px; }
     a { color:inherit; text-decoration:none; }
-    a:hover { color:var(--blue); }
-    a:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
-    .wrap { width:min(1120px, calc(100% - 48px)); margin:auto; }
-    .skip { position:absolute; left:-9999px; top:10px; padding:8px 12px; background:white; z-index:10; }
-    .skip:focus { left:12px; }
-    header { border-bottom:1px solid var(--line); background:rgba(247,248,247,.94); }
-    .nav { display:flex; align-items:center; justify-content:space-between; min-height:76px; gap:20px; }
-    .brand { font-weight:700; letter-spacing:.04em; white-space:nowrap; }
-    nav { display:flex; gap:26px; font-size:15px; color:var(--muted); flex-wrap:wrap; }
-    .hero { display:grid; grid-template-columns:1.2fr .8fr; gap:70px; align-items:center; padding:90px 0 100px; }
-    .eyebrow { color:var(--blue); font-size:14px; font-weight:700; letter-spacing:.15em; }
-    h1 { font-family:"Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif; font-size:clamp(48px,6.2vw,82px); letter-spacing:.025em; line-height:1.22; margin:20px 0 18px; font-weight:600; }
-    h2 { font-family:"Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif; font-size:clamp(30px,3.4vw,42px); line-height:1.3; font-weight:600; margin:12px 0 24px; }
-    h3 { font-size:20px; line-height:1.45; margin:0 0 12px; }
-    p { margin:0 0 18px; }
-    .subtitle { font-size:19px; color:#3e4d5e; max-width:620px; }
-    .lead { max-width:600px; margin-top:34px; color:var(--muted); }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
-    .button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:10px 20px; border:1px solid var(--ink); border-radius:3px; font-size:15px; font-weight:650; }
-    .button.primary { background:var(--ink); color:white; }
-    .button.primary:hover { background:var(--blue); border-color:var(--blue); }
-    .button.secondary:hover { background:white; }
-    .book { position:relative; width:min(100%,330px); aspect-ratio: .72; justify-self:center; padding:36px 30px; background:linear-gradient(145deg,#203c57 0%,#132338 70%); color:#f1f4ee; box-shadow:20px 24px 38px rgba(18,33,50,.18), inset -10px 0 14px rgba(0,0,0,.15); display:flex; flex-direction:column; overflow:hidden; }
-    .book:before { content:""; position:absolute; width:360px; height:360px; border:1px solid rgba(215,235,234,.26); border-radius:50%; top:-120px; right:-205px; box-shadow:0 0 0 55px rgba(215,235,234,.04),0 0 0 110px rgba(215,235,234,.025); }
-    .book .small { font-size:13px; letter-spacing:.1em; opacity:.78; position:relative; }
-    .book .title { font-family:"Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif; font-size:clamp(34px,4vw,49px); line-height:1.35; margin:auto 0 22px; position:relative; }
-    .book .bottom { border-top:1px solid rgba(255,255,255,.38); padding-top:18px; font-size:15px; position:relative; }
-    section { padding:82px 0; border-top:1px solid var(--line); scroll-margin-top:20px; }
-    .section-head { display:grid; grid-template-columns:280px 1fr; gap:52px; }
-    .section-intro { max-width:670px; color:var(--muted); }
-    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:42px; }
-    .card { background:white; border:1px solid var(--line); padding:30px; min-height:245px; }
-    .card .tag { font-size:13px; font-weight:700; color:var(--blue); margin-bottom:26px; }
-    .card p { color:var(--muted); font-size:16px; margin:0; }
-    .update { display:grid; grid-template-columns:160px 1fr; gap:38px; border-top:1px solid var(--line); padding:26px 0; }
-    .update time { color:var(--muted); font-size:15px; }
-    .update h3 { margin-bottom:8px; }
-    .update p { color:var(--muted); margin:0; }
-    .update a { color:var(--blue); text-decoration:underline; text-underline-offset:3px; }
-    .note { padding:26px 30px; border-left:3px solid var(--accent); background:#fff; color:#3d4b58; margin-top:24px; }
-    .participate { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:end; }
-    .participate p { color:var(--muted); max-width:570px; }
-    .participate .actions { margin:0; justify-content:flex-end; }
-    footer { padding:36px 0 60px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
-    footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
-    @media(max-width:800px) { .hero { grid-template-columns:1fr; gap:46px; padding:62px 0; } .book { justify-self:start; width:230px; } .book .title { font-size:32px; } .section-head { grid-template-columns:1fr; gap:0; } .cards { grid-template-columns:1fr; } .card { min-height:0; } .update { grid-template-columns:1fr; gap:4px; } .participate { grid-template-columns:1fr; } .participate .actions { justify-content:flex-start; } }
-    @media(max-width:520px) { .wrap { width:min(100% - 32px,1120px); } .nav { align-items:flex-start; padding:15px 0; flex-direction:column; gap:8px; } nav { gap:10px 18px; font-size:14px; } section { padding:60px 0; } .hero { padding-top:54px; } .subtitle { font-size:17px; } }
+    a:focus-visible { outline:3px solid #80a5d8; outline-offset:4px; }
+    img { display:block; max-width:100%; }
+    .wrap { width:min(1120px,calc(100% - 48px)); margin:auto; }
+    .skip { position:absolute; top:-100px; left:12px; background:#fff; padding:8px 12px; z-index:10; }
+    .skip:focus { top:8px; }
+    header { border-bottom:1px solid var(--line); background:#fff; }
+    .nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { font-weight:750; font-size:18px; letter-spacing:.025em; }
+    nav { display:flex; flex-wrap:wrap; gap:24px; color:var(--muted); font-size:14px; }
+    nav a:hover,.text-link:hover { color:var(--blue); text-decoration:underline; text-underline-offset:4px; }
+    .hero { display:grid; grid-template-columns:.9fr 1.1fr; gap:72px; align-items:center; padding:78px 0 86px; }
+    .hero-image { width:min(100%,440px); margin:auto; }
+    .hero-image img { width:100%; height:auto; }
+    .kicker { color:var(--blue); font-size:13px; font-weight:750; letter-spacing:.08em; }
+    h1,h2,h3,p { margin-top:0; }
+    h1,h2 { font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif; font-weight:650; }
+    h1 { font-size:clamp(45px,5.5vw,74px); letter-spacing:.015em; line-height:1.22; margin:16px 0 22px; }
+    .subtitle { font-size:21px; line-height:1.55; font-weight:650; margin-bottom:23px; }
+    .lead { color:#465773; font-size:17px; max-width:520px; }
+    .meta { color:var(--muted); font-size:14px; margin:21px 0 27px; }
+    .actions { display:flex; gap:12px; flex-wrap:wrap; }
+    .button { display:inline-flex; min-height:45px; padding:9px 20px; align-items:center; justify-content:center; border:1px solid var(--blue); color:var(--blue); font-size:14px; font-weight:700; }
+    .button.primary { background:var(--blue); color:white; }
+    .button:hover { background:#e8edf8; }
+    .button.primary:hover { background:#24386f; }
+    .timeline { background:var(--pale); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .timeline .wrap { display:grid; grid-template-columns:250px 1fr; gap:50px; padding:42px 0; align-items:center; }
+    .timeline strong { display:block; color:var(--blue); font-size:13px; letter-spacing:.04em; }
+    .timeline h2 { font-size:31px; margin:5px 0 0; }
+    .timeline p { margin:0; color:var(--muted); max-width:650px; }
+    section { padding:82px 0; scroll-margin-top:16px; }
+    .section-heading { display:flex; align-items:baseline; gap:24px; margin-bottom:20px; }
+    .section-heading h2 { font-size:clamp(31px,3.8vw,43px); margin:0; }
+    .section-heading:after { content:""; border-top:1px solid #bac8e1; flex:1; }
+    .section-intro { color:var(--muted); max-width:800px; margin-bottom:30px; }
+    .parts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+    .part { border-top:3px solid #758bc1; background:var(--pale); padding:30px 28px 32px; min-height:255px; }
+    .part:nth-child(2) { border-color:#8c9fc7; }
+    .part:nth-child(3) { border-color:#a4a3cb; }
+    .part .number { font-family:Georgia,serif; color:#8292bb; font-size:34px; line-height:1; }
+    .part h3 { font-size:19px; line-height:1.5; margin:18px 0 12px; }
+    .part p { color:var(--muted); font-size:15px; margin:0; }
+    .preview-area { background:#f8fafd; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .preview-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+    .preview-card { background:#fff; border:1px solid var(--line); overflow:hidden; display:flex; flex-direction:column; }
+    .preview-card a { display:flex; flex-direction:column; height:100%; }
+    .preview-card a:hover .preview-title { color:var(--blue); text-decoration:underline; text-underline-offset:3px; }
+    .preview-image { background:#edf1f7; height:235px; display:grid; place-items:start center; overflow:hidden; padding:16px 16px 0; }
+    .preview-image img { width:min(180px,100%); box-shadow:0 3px 13px rgba(28,48,90,.13); }
+    .preview-body { padding:21px 24px 24px; flex:1; display:flex; flex-direction:column; }
+    .preview-label { color:#657aa8; font-size:12px; letter-spacing:.04em; font-weight:750; }
+    .preview-title { font-size:19px; margin:6px 0 9px; line-height:1.45; }
+    .preview-body p { color:var(--muted); font-size:14px; margin:0 0 15px; }
+    .preview-action { margin-top:auto; font-size:14px; font-weight:750; color:var(--blue); }
+    .preview-note { color:var(--muted); font-size:13px; margin:24px 0 0; }
+    .follow { display:grid; grid-template-columns:1fr 1fr; gap:60px; }
+    .follow p { color:var(--muted); max-width:520px; }
+    .follow h2 { margin:10px 0 20px; font-size:34px; }
+    .follow .actions { margin-top:24px; }
+    footer { border-top:1px solid var(--line); padding:35px 0 55px; color:var(--muted); font-size:13px; }
+    footer .wrap { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    @media(max-width:850px) { .hero { gap:30px; } .timeline .wrap { grid-template-columns:1fr; gap:10px; } .parts,.preview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:600px) { .wrap { width:min(100% - 32px,1120px); } .nav { align-items:flex-start; flex-direction:column; gap:8px; padding:15px 0; } nav { gap:8px 17px; } .hero { grid-template-columns:1fr; padding:36px 0 55px; } .hero-image { width:min(78%,300px); order:-1; } h1 { font-size:43px; } .subtitle { font-size:18px; } section { padding:60px 0; } .parts,.preview-grid,.follow { grid-template-columns:1fr; } .part { min-height:0; } .preview-image { height:210px; } .follow { gap:35px; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
-  <header><div class="wrap nav"><a class="brand" href="#top">当AGI来敲门</a><nav aria-label="主导航"><a href="#book">关于本书</a><a href="#updates">后续更新</a><a href="#exchange">读者交流</a></nav></div></header>
+  <header><div class="wrap nav"><a class="brand" href="#top">当AGI来敲门</a><nav aria-label="主导航"><a href="#about">关于本书</a><a href="#reading">书中选读</a><a href="#updates">后续记录</a><a href="#exchange">读者交流</a></nav></div></header>
   <main id="main">
     <div class="wrap hero" id="top">
-      <div><div class="eyebrow">桑基韬 著 · 人民邮电出版社</div><h1>当AGI<br>来敲门</h1><p class="subtitle">ChatGPT问世以来的关键事件、技术演进和社会思考</p><p class="lead">从公众号上陆续写下的文章，到一本增加了约一半新内容的书：这里介绍书的线索，也收录出版后的补充、回看和读者讨论。</p><div class="actions"><a class="button primary" href="#book">了解这本书</a><a class="button secondary" data-repo-link="" hidden>到 GitHub 点 Star</a></div></div>
-      <div class="book" role="img" aria-label="《当AGI来敲门》的文字版视觉封面，非正式书封"><span class="small">CHATGPT 以来的 AI 演进</span><span class="title">当 AGI<br>来敲门</span><span class="bottom">桑基韬 著</span></div>
+      <figure class="hero-image"><img src="assets/book.jpg" width="1596" height="2048" alt="《当AGI来敲门》实体书封面" fetchpriority="high"></figure>
+      <div><div class="kicker">桑基韬 著 · 人民邮电出版社</div><h1>当AGI<br>来敲门</h1><p class="subtitle">ChatGPT问世以来的关键事件、<br>技术演进和社会思考</p><p class="lead">从变化发生时的记录，到后来重新审视的“回看”。沿着几个关键事件，理解这一轮人工智能如何走到今天，也留下尚未回答的问题。</p><p class="meta">ChatGPT四周年 · 2022.11.30—2026.11.30</p><div class="actions"><a class="button primary" href="#reading">阅读选篇</a><a class="button" href="#about">了解这本书</a></div></div>
     </div>
-    <section id="book"><div class="wrap"><div class="section-head"><div><div class="eyebrow">ABOUT THE BOOK</div><h2>把散落的点连成线</h2></div><div class="section-intro"><p>书中整理了 ChatGPT 发布以来陆续写下的文章，也增加了约一半新内容。原文尽量保留当时的观察和不确定性；整理时形成的新认识放进“回看”，两者都标注写作时间。</p><p>全书从代表性事件出发，讨论技术演进的脉络，以及这些变化给工作和生活带来的问题。书中相关事件与产品进展的整理截至 2026 年 7 月 31 日。</p></div></div><div class="cards"><article class="card"><div class="tag">第一部分 · 现场：当未来照进现实</div><h3>19 个代表性事件</h3><p>沿基座模型、多模态模型、推理模型和 Agent 四条线索，记录这几年 AI 能力的变化。</p></article><article class="card"><div class="tag">第二部分 · 坐标：理解智能演进的脉络与方向</div><h3>理解事件之间的联系</h3><p>从定位、构建、原理和演进四个角度，理解这些进展为什么发生、可能走向哪里。</p></article><article class="card"><div class="tag">第三部分 · 归处：科技与人文的交汇处</div><h3>回到人的问题</h3><p>技术改变了什么？我们又该怎样面对它对产业、教育、工作与生活的影响？</p></article></div></div></section>
-    <section id="updates"><div class="wrap"><div class="section-head"><div><div class="eyebrow">AFTER PUBLICATION</div><h2>出版后的记录</h2></div><div class="section-intro"><p>公众号还会继续更新文章。这里将沿书中的脉络，整理值得补充的事件、技术进展和新的思考；对于写过的话题，也会在适当时候再做回看。勘误与讨论将留作以后修订的参考。</p></div></div><div id="update-list" aria-live="polite"><div class="update"><time datetime="2026-07-31">2026.07.31</time><div><h3>本书内容的时间边界</h3><p>书中相关事件、产品状态与行业进展的整理截至这一天。新的补充将在此处按日期发布。</p></div></div></div><div class="note">新记录会注明日期及其关联的书中内容，方便和原文、回看对照阅读。</div></div></section>
-    <section id="exchange"><div class="wrap participate"><div><div class="eyebrow">READERS</div><h2>勘误与讨论</h2><p>如果发现书中的错误，或者对技术分析和观点有不同理解，欢迎注明页码、原文和依据，在 GitHub 提出。经核实的勘误会记录处理结果；讨论也为后续回看提供线索。</p></div><div class="actions"><a class="button primary" data-repo-link="issues/new?template=feedback.md" hidden>提交勘误或建议</a><a class="button secondary" data-repo-link="issues" hidden>查看读者讨论</a><span id="exchange-pending">交流入口将在 GitHub 仓库发布后开放。</span></div></div></section>
+    <div class="timeline"><div class="wrap"><div><strong>2022.11.30—2026.11.30</strong><h2>ChatGPT四周年</h2></div><p>书稿从“ChatGPT发布三年多”写到了“四年整”。旧文之间补进了新的线索、内容和回看。原文保留当时的观察，后来的认识则放在读者看得见的地方。</p></div></div>
+    <section id="about"><div class="wrap"><div class="section-heading"><h2>关于这本书</h2></div><p class="section-intro">这本书从公众号文章整理而来，新增了约一半内容。全书分为三个部分，依次从事件现场、技术脉络，走向技术进入社会和个人生活后提出的问题。</p><div class="parts"><article class="part"><div class="number">01</div><h3>现场：当未来照进现实</h3><p>选取19个代表性事件，沿基座模型、多模态模型、推理模型和Agent四条线索，记录AI能力的变化。</p></article><article class="part"><div class="number">02</div><h3>坐标：理解智能演进的脉络与方向</h3><p>从定位、构建、原理和演进四个角度，把分散的事件放进更长的发展脉络。</p></article><article class="part"><div class="number">03</div><h3>归处：科技与人文的交汇处</h3><p>技术最终会进入人的生活。它改变了什么，我们又该如何面对这些变化？</p></article></div></div></section>
+    <section id="reading" class="preview-area"><div class="wrap"><div class="section-heading"><h2>书中选读</h2></div><p class="section-intro">以下页面截自最终印刷版。可以先读前言和目录，再从三个部分各选一处进入。每份 PDF 均保留原书版式，可在浏览器中直接打开。</p><div class="preview-grid">
+      <article class="preview-card"><a href="assets/previews/foreword.pdf" target="_blank" rel="noopener" aria-label="阅读前言，PDF第5至8页"><div class="preview-image"><img src="assets/thumbs/foreword.jpg" alt="前言第一页缩略图" loading="lazy"></div><div class="preview-body"><span class="preview-label">写在前面 · PDF 5—8页</span><h3 class="preview-title">前言</h3><p>为什么要把几年的记录整理成书，又如何处理旧文与后来的回看。</p><span class="preview-action">打开选读 PDF ↗</span></div></a></article>
+      <article class="preview-card"><a href="assets/previews/contents.pdf" target="_blank" rel="noopener" aria-label="阅读目录，PDF第9至14页"><div class="preview-image"><img src="assets/thumbs/contents.jpg" alt="目录第一页缩略图" loading="lazy"></div><div class="preview-body"><span class="preview-label">全书结构 · PDF 9—14页</span><h3 class="preview-title">目录</h3><p>从感兴趣的事件或问题出发，找到自己的阅读路径。</p><span class="preview-action">打开选读 PDF ↗</span></div></a></article>
+      <article class="preview-card"><a href="assets/previews/part-one.pdf" target="_blank" rel="noopener" aria-label="阅读第一部分选篇，PDF第15至23页"><div class="preview-image"><img src="assets/thumbs/part-one.jpg" alt="第一部分扉页缩略图" loading="lazy"></div><div class="preview-body"><span class="preview-label">第一部分 · PDF 15—23页</span><h3 class="preview-title">现场：基座模型“能聊天”</h3><p>保留第一部分扉页，从 ChatGPT、GPT-4 等事件读起。</p><span class="preview-action">打开选读 PDF ↗</span></div></a></article>
+      <article class="preview-card"><a href="assets/previews/part-two.pdf" target="_blank" rel="noopener" aria-label="阅读第二部分选篇，扉页及第6.4节"><div class="preview-image"><img src="assets/thumbs/part-two.jpg" alt="第二部分扉页缩略图" loading="lazy"></div><div class="preview-body"><span class="preview-label">第二部分 · PDF 105、165—173页</span><h3 class="preview-title">坐标：Agent的发展</h3><p>保留第二部分扉页，选读6.4节“从能力内化到系统闭环”。</p><span class="preview-action">打开选读 PDF ↗</span></div></a></article>
+      <article class="preview-card"><a href="assets/previews/part-three.pdf" target="_blank" rel="noopener" aria-label="阅读第三部分选篇，PDF第227至240页"><div class="preview-image"><img src="assets/thumbs/part-three.jpg" alt="第三部分扉页缩略图" loading="lazy"></div><div class="preview-body"><span class="preview-label">第三部分 · PDF 227—240页</span><h3 class="preview-title">归处：智能的“盗火者”</h3><p>保留第三部分扉页，选读第9章全章。</p><span class="preview-action">打开选读 PDF ↗</span></div></a></article>
+    </div><p class="preview-note">这里的页码指原始印刷版 PDF 页序，和书内印刷页码不同；第二部分选篇在扉页后跳至6.4节。</p></div></section>
+    <section><div class="wrap follow"><div id="updates"><div class="kicker">AFTER PUBLICATION</div><h2>出版后的记录</h2><p>公众号还会继续更新文章。这里将按书中的脉络，整理值得补充的事件、技术进展和新的思考；对于已经写过的话题，也会适时再做回看。</p><p>书中相关事件与产品进展的整理截至2026年7月31日。后来的变化和经核实的勘误将另行注明时间，不混入原文。</p></div><div id="exchange"><div class="kicker">READERS</div><h2>勘误与讨论</h2><p>如果发现事实错误，或对书中的技术分析和观点有不同理解，欢迎写明页码、原文和依据。讨论会被保存下来，为后续回看和可能的修订提供线索。</p><div class="actions"><a class="button primary" href="https://github.com/sangjitao/AGI-on-the-Horizon/issues/new?template=feedback.md">提交勘误或建议</a><a class="button" href="https://github.com/sangjitao/AGI-on-the-Horizon/issues">查看读者讨论</a></div></div></div></section>
   </main>
-  <footer><div class="wrap"><span>© 2026 桑基韬 · 《当AGI来敲门》</span><a data-repo-link="" hidden>GitHub 项目</a></div></footer>
-  <script>
-    // Project Pages: username.github.io/repository/ ; user Pages: username.github.io/
-    const host = location.hostname;
-    if (host.endsWith('.github.io')) {
-      const owner = host.slice(0, -'.github.io'.length);
-      const repo = decodeURIComponent(location.pathname.split('/').filter(Boolean)[0] || `${owner}.github.io`);
-      const base = `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
-      document.querySelectorAll('[data-repo-link]').forEach(a => { a.href = `${base}/${a.dataset.repoLink}`; a.hidden = false; });
-      document.getElementById('exchange-pending').hidden = true;
-    }
-  </script>
+  <footer><div class="wrap"><span>© 2026 桑基韬 · 《当AGI来敲门》</span><a class="text-link" href="https://github.com/sangjitao/AGI-on-the-Horizon">项目仓库</a></div></footer>
 </body>
 </html>
