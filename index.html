@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f8fb">
-  <meta name="description" content="《当AGI来敲门》配套网站：认识这本书，试读前言、目录与三个部分的选篇，参与出版后的补充与讨论。">
+  <meta name="description" content="《当AGI来敲门》：从19个关键事件出发，回看ChatGPT问世以来的技术演进。了解全书内容、阅读印刷版选篇，并参与读者交流。">
   <title>当AGI来敲门｜图书介绍与选读</title>
   <style>
     :root { --ink:#172855; --blue:#344b92; --pale:#f2f5fa; --line:#dce4f0; --muted:#53617c; font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); }
@@ -75,19 +75,61 @@
     footer .wrap { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
     @media(max-width:850px) { .hero { gap:30px; } .timeline .wrap { grid-template-columns:1fr; gap:10px; } .parts,.preview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:600px) { .wrap { width:min(100% - 32px,1120px); } .nav { align-items:flex-start; flex-direction:column; gap:8px; padding:15px 0; } nav { gap:8px 17px; } .hero { grid-template-columns:1fr; padding:36px 0 55px; } .hero-image { width:min(78%,300px); order:-1; } h1 { font-size:43px; } .subtitle { font-size:18px; } section { padding:60px 0; } .parts,.preview-grid,.follow { grid-template-columns:1fr; } .part { min-height:0; } .preview-image { height:210px; } .follow { gap:35px; } }
+    .hero-copy blockquote { margin:0 0 24px; padding-left:22px; border-left:3px solid #9bb7d9; font:650 clamp(25px,2.9vw,37px)/1.7 "Noto Serif CJK SC","Songti SC",SimSun,serif; }
+    .hero-book { font-weight:750; font-size:17px; margin-bottom:10px; }
+    .timeline .wrap { grid-template-columns:250px 1fr; align-items:start; }
+    .timeline .question { color:var(--ink); font-size:19px; font-weight:750; margin-bottom:9px; }
+    .timeline .sequence { color:var(--ink); font-size:18px; font-weight:650; margin-bottom:12px; }
+    .timeline .timeline-summary { border-top:1px solid #ccd9eb; padding-top:13px; margin-top:17px; }
+    .parts { display:block; }
+    .part { display:grid; grid-template-columns:1fr; gap:24px; padding:38px 0 48px; border-top:1px solid var(--line); background:transparent; min-height:0; }
+    .part:first-child { padding-top:0; border-top:0; }
+    .part:nth-child(2),.part:nth-child(3) { border-color:var(--line); }
+    .part-heading { display:flex; align-items:baseline; gap:18px; }
+    .part .number { font-size:35px; flex:none; }
+    .part h3 { margin:0; font:650 23px/1.45 "Noto Serif CJK SC","Songti SC",SimSun,serif; }
+    .part-subtitle { color:var(--blue); font-weight:650; font-size:17px; margin:4px 0 20px; }
+    .part p { color:#354668; font-size:16px; max-width:850px; }
+    .part-figure { margin:0; padding:9px; border:1px solid var(--line); box-shadow:0 5px 18px rgba(28,48,90,.06); }
+    .part-figure img { width:100%; height:auto; }
+    .part-figure figcaption { color:var(--muted); font-size:13px; padding:6px 4px 0; }
+    .part-figures { display:grid; gap:16px; align-self:start; }
+    .part-excerpt { align-self:start; padding:32px; border-left:4px solid #91b9df; background:#f4f8fc; }
+    .part-excerpt p:first-child { font:600 21px/1.8 "Noto Serif CJK SC","Songti SC",SimSun,serif; margin-bottom:17px; }
+    .part-excerpt p:last-child { font-size:14px; color:var(--muted); }
+    .features { background:#f7faff; border-block:1px solid var(--line); }
+    .feature-block { padding:14px 0 39px; border-bottom:1px solid var(--line); }
+    .feature-block:last-child { border-bottom:0; padding-bottom:0; }
+    .feature-block h3 { font:650 23px/1.5 "Noto Serif CJK SC","Songti SC",SimSun,serif; margin-bottom:12px; }
+    .feature-block>p { max-width:850px; }
+    .feature-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:23px 0; }
+    .feature-pair.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .feature-pair>div { background:#fff; border-left:3px solid #8eafd4; padding:19px 22px; }
+    .feature-pair strong { display:block; color:var(--blue); margin-bottom:6px; }
+    .feature-pair p,.feature-note { color:var(--muted); font-size:15px; }
+    @media(max-width:850px) { .part { grid-template-columns:1fr; gap:20px; } .part-figure,.part-figures { max-width:650px; } }
+    @media(max-width:600px) { .hero-copy blockquote { font-size:26px; } .feature-pair,.feature-pair.three { grid-template-columns:1fr; } .part { padding:30px 0 38px; } .part-excerpt { padding:24px; } .timeline .wrap { grid-template-columns:1fr; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
-  <header><div class="wrap nav"><a class="brand" href="#top">当AGI来敲门</a><nav aria-label="主导航"><a href="#about">关于本书</a><a href="#reading">书中选读</a><a href="#updates">后续记录</a><a href="#exchange">读者交流</a></nav></div></header>
+  <header><div class="wrap nav"><a class="brand" href="#top">当AGI来敲门</a><nav aria-label="主导航"><a href="#about">主要内容</a><a href="#features">本书特色</a><a href="#reading">书中选读</a><a href="#updates">后续记录</a><a href="#exchange">读者交流</a></nav></div></header>
   <main id="main">
     <div class="wrap hero" id="top">
       <figure class="hero-image"><img src="assets/book.jpg" width="1596" height="2048" alt="《当AGI来敲门》实体书封面" fetchpriority="high"></figure>
-      <div><div class="kicker">桑基韬 著 · 人民邮电出版社</div><h1>当AGI<br>来敲门</h1><p class="subtitle">ChatGPT问世以来的关键事件、<br>技术演进和社会思考</p><p class="lead">从变化发生时的记录，到后来重新审视的“回看”。沿着几个关键事件，理解这一轮人工智能如何走到今天，也留下尚未回答的问题。</p><p class="meta">ChatGPT四周年 · 2022.11.30—2026.11.30</p><div class="actions"><a class="button primary" href="#reading">阅读选篇</a><a class="button" href="#about">了解这本书</a></div></div>
+      <div class="hero-copy"><blockquote>“未来或许难以预知，<br>但我们现在如何理解它、<br>参与它，将影响它最终<br>呈现的样子。”</blockquote><p class="hero-book">《当AGI来敲门》 · 桑基韬 著</p><p class="lead">ChatGPT问世以来的关键事件、技术演进和社会思考</p><div class="actions"><a class="button primary" href="#about">了解这本书</a><a class="button" href="#reading">阅读选篇</a></div></div>
     </div>
-    <div class="timeline"><div class="wrap"><div><strong>2022.11.30—2026.11.30</strong><h2>ChatGPT四周年</h2></div><p>书稿从“ChatGPT发布三年多”写到了“四年整”。旧文之间补进了新的线索、内容和回看。原文保留当时的观察，后来的认识则放在读者看得见的地方。</p></div></div>
-    <section id="about"><div class="wrap"><div class="section-heading"><h2>关于这本书</h2></div><p class="section-intro">这本书从公众号文章整理而来，新增了约一半内容。全书分为三个部分，依次从事件现场、技术脉络，走向技术进入社会和个人生活后提出的问题。</p><div class="parts"><article class="part"><div class="number">01</div><h3>现场：当未来照进现实</h3><p>选取19个代表性事件，沿基座模型、多模态模型、推理模型和Agent四条线索，记录AI能力的变化。</p></article><article class="part"><div class="number">02</div><h3>坐标：理解智能演进的脉络与方向</h3><p>从定位、构建、原理和演进四个角度，把分散的事件放进更长的发展脉络。</p></article><article class="part"><div class="number">03</div><h3>归处：科技与人文的交汇处</h3><p>技术最终会进入人的生活。它改变了什么，我们又该如何面对这些变化？</p></article></div></div></section>
+    <div class="timeline"><div class="wrap"><div><strong>2022.11.30—2026.11.30</strong><h2>ChatGPT四周年</h2></div><div><p class="question">这四年，AI发生了哪些变化？</p><p class="sequence">从能聊天，到能看、能听、会推理；再到自主行动。</p><p>四年间，AI不断刷新我们的认知，也开始深度改变工作、产业和日常生活。</p><p class="timeline-summary">本书以19个关键事件为起点，回看AI加速发展的四年，理解技术演进的脉络，思考它将如何影响未来。</p></div></div></div>
+    <section id="about"><div class="wrap"><div class="section-heading"><h2>主要内容</h2></div><p class="section-intro">全书分为三个部分。</p><div class="parts">
+      <article class="part"><div class="part-copy"><div class="part-heading"><span class="number">01</span><div><h3>第一部分：现场</h3><div class="part-subtitle">当未来照进现实</div></div></div><p>重回ChatGPT、Sora、o1、DeepSeek-R1、Manus、OpenClaw等关键事件发生的时刻。按照基座模型、多模态模型、推理模型和Agent四条线索，记录这几年AI能力的变化。</p></div><figure class="part-figure"><img src="assets/detail/events.png" alt="第一部分四条线索的关键事件时间图" loading="lazy"><figcaption>四条线索中的关键事件</figcaption></figure></article>
+      <article class="part"><div class="part-copy"><div class="part-heading"><span class="number">02</span><div><h3>第二部分：坐标</h3><div class="part-subtitle">理解智能演进的脉络与方向</div></div></div><p>把分散的事件放入更长的发展脉络，从定位、构建、原理和演进四个角度，试着理解这些事件为什么会发生，以及接下来可能会走向哪里。</p></div><div class="part-figures"><figure class="part-figure"><img src="assets/detail/figure-02.jpg" alt="生物智能与机器智能的演进对照图" loading="lazy"></figure><figure class="part-figure"><img src="assets/detail/figure-03.jpg" alt="指令式计算架构与智能计算架构的演进对照图" loading="lazy"></figure></div></article>
+      <article class="part"><div class="part-copy"><div class="part-heading"><span class="number">03</span><div><h3>第三部分：归处</h3><div class="part-subtitle">科技与人文的交汇处</div></div></div><p>技术的问题，最后总会回到人身上。正如乔布斯说的，“没有人文关怀的科技是盲目的”。技术究竟改变了什么？当AI越来越深入地进入工作和生活，我们又该如何面对这些变化？</p></div><div class="part-excerpt"><p>“我们不会停止探索。探索到最后，我们会回到起点，并第一次真正认清这片出发之地。”</p><p>第三部分把视线从技术转向人：第9章回望点燃智能革命的“盗火者”，第10章讨论智能进入社会后带来的得与失，第11章把目光重新投向每一个个体。</p></div></article>
+    </div></div></section>
+    <section id="features" class="features"><div class="wrap"><div class="section-heading"><h2>本书特色</h2></div>
+      <div class="feature-block"><h3>记录＋回看：在持续变化中发现趋势</h3><p>书中大部分文章写于具体事件发生时，基本保留了当时的观察、感受和判断；部分章节设置“回看”，结合后续发展与整理成书时的新认识，对原有内容作补充和修正。</p><div class="feature-pair"><div><strong>当时的观察</strong><p>站在技术突破发生的时刻，记录已有的证据、提出可能的解释，也保留当时的不确定性。</p></div><div><strong>后来的回看</strong><p>重新审视曾经的观察：哪些判断得到验证，哪些认识需要修正，又有哪些新的问题值得思考？</p></div></div><p class="feature-note">记录当时的观察，保留当时的不确定性，并在后来的时间里回看、修正，也许正是理解当下变化的一种方式。原文和各篇“回看”均注明写作时间，留下认识变化的痕迹。</p></div>
+      <div class="feature-block"><h3>兼顾技术深度与科普性，为不同读者留下入口</h3><p>全书共11章，涵盖关键事件、技术分析与社会思考，并提供多种阅读方式。</p><div class="feature-pair three"><div><strong>分级阅读</strong><p>对具有一定技术门槛的章节进行标注，方便不同背景的读者选择。</p></div><div><strong>关联阅读</strong><p>在关键事件后提供阅读建议，帮助读者从事件进入相关技术专题。</p></div><div><strong>术语附录</strong><p>整理关键术语、中英文译法与相近概念的区别，便于查阅。</p></div></div><p class="feature-note">无论是AI研究者、科技行业从业者，还是关心技术趋势与社会变化的读者，都可以找到适合自己的阅读路径。</p></div>
+    </div></section>
     <section id="reading" class="preview-area"><div class="wrap"><div class="section-heading"><h2>书中选读</h2></div><p class="section-intro">以下页面截自最终印刷版。可以先读前言和目录，再从三个部分各选一处进入。每份 PDF 均保留原书版式，可在浏览器中直接打开。</p><div class="preview-grid">
       <article class="preview-card"><a href="assets/previews/foreword.pdf" target="_blank" rel="noopener" aria-label="阅读前言，PDF第5至8页"><div class="preview-image"><img src="assets/thumbs/foreword.jpg" alt="前言第一页缩略图" loading="lazy"></div><div class="preview-body"><span class="preview-label">写在前面 · PDF 5—8页</span><h3 class="preview-title">前言</h3><p>为什么要把几年的记录整理成书，又如何处理旧文与后来的回看。</p><span class="preview-action">打开选读 PDF ↗</span></div></a></article>
       <article class="preview-card"><a href="assets/previews/contents.pdf" target="_blank" rel="noopener" aria-label="阅读目录，PDF第9至14页"><div class="preview-image"><img src="assets/thumbs/contents.jpg" alt="目录第一页缩略图" loading="lazy"></div><div class="preview-body"><span class="preview-label">全书结构 · PDF 9—14页</span><h3 class="preview-title">目录</h3><p>从感兴趣的事件或问题出发，找到自己的阅读路径。</p><span class="preview-action">打开选读 PDF ↗</span></div></a></article>
