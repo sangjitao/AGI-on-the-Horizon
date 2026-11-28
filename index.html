@@ -7,53 +7,67 @@
   <meta name="description" content="《当AGI来敲门》：从19个关键事件出发，回看ChatGPT问世以来的技术演进。了解全书内容、阅读印刷版选篇，并参与读者交流。">
   <title>当AGI来敲门｜图书介绍与选读</title>
   <style>
-    :root { --ink:#172855; --blue:#344b92; --pale:#f2f5fa; --line:#dce4f0; --muted:#53617c; font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); }
+    :root { --ink:#20304a; --blue:#254e83; --pale:#f4f7fb; --line:#e0e6ef; --muted:#657187; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; color:var(--ink); font-synthesis:none; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    body { margin:0; background:#fff; line-height:1.75; font-size:16px; }
+    body { margin:0; background:#fff; font-size:16px; line-height:1.9; -webkit-font-smoothing:antialiased; }
     a { color:inherit; text-decoration:none; }
-    a:focus-visible { outline:3px solid #80a5d8; outline-offset:4px; }
+    a:focus-visible { outline:3px solid #82add8; outline-offset:5px; }
     img { display:block; max-width:100%; }
-    .wrap { width:min(1120px,calc(100% - 48px)); margin:auto; }
-    .skip { position:absolute; top:-100px; left:12px; background:#fff; padding:8px 12px; z-index:10; }
+    h1,h2,h3,p,blockquote,figure { margin:0; }
+    h1,h2,h3 { font-family:inherit; }
+    .wrap { width:min(1080px,calc(100% - 64px)); margin:auto; }
+    .skip { position:absolute; top:-100px; left:12px; padding:8px 12px; background:white; z-index:10; }
     .skip:focus { top:8px; }
-    header { border-bottom:1px solid var(--line); background:#fff; }
-    .nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
-    .brand { font-weight:750; font-size:18px; letter-spacing:.025em; }
-    nav { display:flex; flex-wrap:wrap; gap:24px; color:var(--muted); font-size:14px; }
-    nav a:hover,.text-link:hover { color:var(--blue); text-decoration:underline; text-underline-offset:4px; }
-    .hero { display:grid; grid-template-columns:.9fr 1.1fr; gap:72px; align-items:center; padding:78px 0 86px; }
-    .hero-image { width:min(100%,440px); margin:auto; }
+    header { border-bottom:1px solid var(--line); }
+    .nav { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:28px; }
+    .brand { font-size:17px; font-weight:600; letter-spacing:.04em; }
+    nav { display:flex; flex-wrap:wrap; gap:25px; color:var(--muted); font-size:14px; }
+    nav a:hover,.text-link:hover { color:var(--blue); }
+    .hero { display:grid; grid-template-columns:.88fr 1.12fr; align-items:center; gap:64px; padding:64px 0 78px; }
+    .hero-image { width:min(100%,390px); margin:auto; }
     .hero-image img { width:100%; height:auto; }
-    .kicker { color:var(--blue); font-size:13px; font-weight:750; letter-spacing:.08em; }
-    h1,h2,h3,p { margin-top:0; }
-    h1,h2 { font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif; font-weight:650; }
-    h1 { font-size:clamp(45px,5.5vw,74px); letter-spacing:.015em; line-height:1.22; margin:16px 0 22px; }
-    .subtitle { font-size:21px; line-height:1.55; font-weight:650; margin-bottom:23px; }
-    .lead { color:#465773; font-size:17px; max-width:520px; }
-    .meta { color:var(--muted); font-size:14px; margin:21px 0 27px; }
+    .kicker { color:var(--muted); font-size:13px; font-weight:500; letter-spacing:.08em; }
+    .hero h1 { font-size:clamp(36px,4.1vw,52px); line-height:1.3; letter-spacing:.025em; font-weight:600; margin:14px 0 15px; color:#193960; }
+    .lead { font-size:17px; line-height:1.85; color:var(--muted); max-width:440px; }
+    .hero-copy blockquote { margin:30px 0; font-size:20px; line-height:1.9; font-weight:400; max-width:440px; color:#405a78; }
     .actions { display:flex; gap:12px; flex-wrap:wrap; }
-    .button { display:inline-flex; min-height:45px; padding:9px 20px; align-items:center; justify-content:center; border:1px solid var(--blue); color:var(--blue); font-size:14px; font-weight:700; }
-    .button.primary { background:var(--blue); color:white; }
-    .button:hover { background:#e8edf8; }
-    .button.primary:hover { background:#24386f; }
-    .timeline { background:var(--pale); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-    .timeline .wrap { display:grid; grid-template-columns:250px 1fr; gap:50px; padding:42px 0; align-items:center; }
-    .timeline strong { display:block; color:var(--blue); font-size:13px; letter-spacing:.04em; }
-    .timeline h2 { font-size:31px; margin:5px 0 0; }
-    .timeline p { margin:0; color:var(--muted); max-width:650px; }
-    section { padding:82px 0; scroll-margin-top:16px; }
-    .section-heading { display:flex; align-items:baseline; gap:24px; margin-bottom:20px; }
-    .section-heading h2 { font-size:clamp(31px,3.8vw,43px); margin:0; }
-    .section-heading:after { content:""; border-top:1px solid #bac8e1; flex:1; }
-    .section-intro { color:var(--muted); max-width:800px; margin-bottom:30px; }
-    .parts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
-    .part { border-top:3px solid #758bc1; background:var(--pale); padding:30px 28px 32px; min-height:255px; }
-    .part:nth-child(2) { border-color:#8c9fc7; }
-    .part:nth-child(3) { border-color:#a4a3cb; }
-    .part .number { font-family:Georgia,serif; color:#8292bb; font-size:34px; line-height:1; }
-    .part h3 { font-size:19px; line-height:1.5; margin:18px 0 12px; }
-    .part p { color:var(--muted); font-size:15px; margin:0; }
+    .button { display:inline-flex; min-height:44px; padding:8px 21px; align-items:center; justify-content:center; border:1px solid #c6d3e2; border-radius:5px; color:var(--blue); font-size:14px; font-weight:500; transition:background .15s; }
+    .button.primary { background:var(--blue); border-color:var(--blue); color:white; }
+    .button:hover { background:#edf3fa; }
+    .button.primary:hover { background:#1c3e6a; }
+    .timeline { background:#f3f7fb; border-block:1px solid #e7edf4; }
+    .timeline .wrap { display:grid; grid-template-columns:250px 1fr; gap:64px; padding:42px 0 46px; align-items:start; }
+    .timeline strong { display:block; color:#7590ad; font-size:12px; font-weight:500; letter-spacing:.06em; }
+    .timeline h2 { font-size:27px; font-weight:600; margin-top:8px; letter-spacing:.015em; }
+    .timeline p { font-size:15px; color:var(--muted); }
+    .timeline .question { color:var(--ink); font-size:18px; font-weight:500; margin-bottom:7px; }
+    .timeline .sequence { color:#355573; font-size:17px; margin-bottom:13px; }
+    .timeline .timeline-summary { margin-top:12px; }
+    section { padding:72px 0; scroll-margin-top:24px; }
+    .section-heading { margin-bottom:12px; }
+    .section-heading h2 { font-size:29px; font-weight:600; letter-spacing:.025em; line-height:1.5; }
+    .section-intro { color:var(--muted); max-width:780px; margin-bottom:30px; font-size:15px; }
+    .parts { margin-top:36px; }
+    .part { padding:29px 0; border-top:1px solid var(--line); }
+    .part:last-child { border-bottom:1px solid var(--line); }
+    .part-copy { display:grid; grid-template-columns:340px 1fr; gap:38px; align-items:start; }
+    .part-heading { display:flex; gap:18px; align-items:baseline; }
+    .number { font-size:14px; color:#8c9eb2; font-weight:400; font-variant-numeric:tabular-nums; }
+    .part h3 { font-size:21px; line-height:1.5; font-weight:600; color:#244769; }
+    .part-subtitle { font-size:14px; color:var(--muted); margin-top:7px; }
+    .part p { font-size:15px; line-height:1.95; color:#526074; }
+    .features { background:#fafbfd; }
+    .feature-block { padding:22px 0 36px; border-bottom:1px solid var(--line); }
+    .feature-block:last-child { padding:34px 0 0; border-bottom:0; }
+    .feature-block h3 { font-size:21px; font-weight:500; line-height:1.6; margin-bottom:14px; color:#294b70; }
+    .feature-block>p { max-width:880px; color:#526074; font-size:15px; }
+    .feature-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:38px; margin:26px 0; }
+    .feature-pair.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .feature-pair>div { border-top:2px solid #bed1e4; padding-top:14px; }
+    .feature-pair strong { display:block; font-size:16px; font-weight:500; color:#294b70; margin-bottom:7px; }
+    .feature-pair p { color:var(--muted); font-size:14px; line-height:1.9; }
+    .feature-block .feature-note { color:#788499; font-size:14px; }
     .preview-area { background:#f8fafd; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
     .preview-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
     .preview-card { background:#fff; border:1px solid var(--line); overflow:hidden; display:flex; flex-direction:column; }
@@ -67,48 +81,17 @@
     .preview-body p { color:var(--muted); font-size:14px; margin:0 0 15px; }
     .preview-action { margin-top:auto; font-size:14px; font-weight:750; color:var(--blue); }
     .preview-note { color:var(--muted); font-size:13px; margin:24px 0 0; }
-    .follow { display:grid; grid-template-columns:1fr 1fr; gap:60px; }
-    .follow p { color:var(--muted); max-width:520px; }
-    .follow h2 { margin:10px 0 20px; font-size:34px; }
-    .follow .actions { margin-top:24px; }
-    footer { border-top:1px solid var(--line); padding:35px 0 55px; color:var(--muted); font-size:13px; }
+
+    .preview-title { font-weight:600; }
+    .preview-label,.preview-action { font-weight:500; }
+    .follow { display:grid; grid-template-columns:1fr 1fr; gap:64px; }
+    .follow h2 { margin:9px 0 17px; font-size:25px; font-weight:500; }
+    .follow p { color:var(--muted); font-size:15px; margin-bottom:14px; }
+    .follow .actions { margin-top:23px; }
+    footer { border-top:1px solid var(--line); padding:27px 0 38px; color:#7a8798; font-size:13px; }
     footer .wrap { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
-    @media(max-width:850px) { .hero { gap:30px; } .timeline .wrap { grid-template-columns:1fr; gap:10px; } .parts,.preview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media(max-width:600px) { .wrap { width:min(100% - 32px,1120px); } .nav { align-items:flex-start; flex-direction:column; gap:8px; padding:15px 0; } nav { gap:8px 17px; } .hero { grid-template-columns:1fr; padding:36px 0 55px; } .hero-image { width:min(78%,300px); order:-1; } h1 { font-size:43px; } .subtitle { font-size:18px; } section { padding:60px 0; } .parts,.preview-grid,.follow { grid-template-columns:1fr; } .part { min-height:0; } .preview-image { height:210px; } .follow { gap:35px; } }
-    .hero-copy blockquote { margin:0 0 24px; padding-left:22px; border-left:3px solid #9bb7d9; font:650 clamp(25px,2.9vw,37px)/1.7 "Noto Serif CJK SC","Songti SC",SimSun,serif; }
-    .hero-book { font-weight:750; font-size:17px; margin-bottom:10px; }
-    .timeline .wrap { grid-template-columns:250px 1fr; align-items:start; }
-    .timeline .question { color:var(--ink); font-size:19px; font-weight:750; margin-bottom:9px; }
-    .timeline .sequence { color:var(--ink); font-size:18px; font-weight:650; margin-bottom:12px; }
-    .timeline .timeline-summary { border-top:1px solid #ccd9eb; padding-top:13px; margin-top:17px; }
-    .parts { display:block; }
-    .part { display:grid; grid-template-columns:1fr; gap:24px; padding:38px 0 48px; border-top:1px solid var(--line); background:transparent; min-height:0; }
-    .part:first-child { padding-top:0; border-top:0; }
-    .part:nth-child(2),.part:nth-child(3) { border-color:var(--line); }
-    .part-heading { display:flex; align-items:baseline; gap:18px; }
-    .part .number { font-size:35px; flex:none; }
-    .part h3 { margin:0; font:650 23px/1.45 "Noto Serif CJK SC","Songti SC",SimSun,serif; }
-    .part-subtitle { color:var(--blue); font-weight:650; font-size:17px; margin:4px 0 20px; }
-    .part p { color:#354668; font-size:16px; max-width:850px; }
-    .part-figure { margin:0; padding:9px; border:1px solid var(--line); box-shadow:0 5px 18px rgba(28,48,90,.06); }
-    .part-figure img { width:100%; height:auto; }
-    .part-figure figcaption { color:var(--muted); font-size:13px; padding:6px 4px 0; }
-    .part-figures { display:grid; gap:16px; align-self:start; }
-    .part-excerpt { align-self:start; padding:32px; border-left:4px solid #91b9df; background:#f4f8fc; }
-    .part-excerpt p:first-child { font:600 21px/1.8 "Noto Serif CJK SC","Songti SC",SimSun,serif; margin-bottom:17px; }
-    .part-excerpt p:last-child { font-size:14px; color:var(--muted); }
-    .features { background:#f7faff; border-block:1px solid var(--line); }
-    .feature-block { padding:14px 0 39px; border-bottom:1px solid var(--line); }
-    .feature-block:last-child { border-bottom:0; padding-bottom:0; }
-    .feature-block h3 { font:650 23px/1.5 "Noto Serif CJK SC","Songti SC",SimSun,serif; margin-bottom:12px; }
-    .feature-block>p { max-width:850px; }
-    .feature-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:23px 0; }
-    .feature-pair.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
-    .feature-pair>div { background:#fff; border-left:3px solid #8eafd4; padding:19px 22px; }
-    .feature-pair strong { display:block; color:var(--blue); margin-bottom:6px; }
-    .feature-pair p,.feature-note { color:var(--muted); font-size:15px; }
-    @media(max-width:850px) { .part { grid-template-columns:1fr; gap:20px; } .part-figure,.part-figures { max-width:650px; } }
-    @media(max-width:600px) { .hero-copy blockquote { font-size:26px; } .feature-pair,.feature-pair.three { grid-template-columns:1fr; } .part { padding:30px 0 38px; } .part-excerpt { padding:24px; } .timeline .wrap { grid-template-columns:1fr; } }
+    @media(max-width:850px) { .hero { gap:30px; } .timeline .wrap { grid-template-columns:1fr; gap:23px; } .part-copy { grid-template-columns:280px 1fr; gap:25px; } .preview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:600px) { .wrap { width:calc(100% - 40px); } .nav { flex-direction:column; align-items:flex-start; gap:10px; padding:18px 0; } nav { gap:8px 17px; font-size:13px; } .hero { grid-template-columns:1fr; gap:25px; padding:30px 0 48px; } .hero-image { width:230px; } .hero h1 { font-size:34px; margin:10px 0 12px; } .lead { font-size:16px; } .hero-copy blockquote { margin:22px 0; font-size:18px; } .timeline .wrap { padding:30px 0 34px; } section { padding:48px 0; } .section-heading h2 { font-size:25px; } .part-copy { grid-template-columns:1fr; gap:15px; } .part { padding:24px 0; } .part-subtitle { margin-top:3px; } .feature-pair,.feature-pair.three,.preview-grid,.follow { grid-template-columns:1fr; } .feature-pair { gap:20px; } .feature-block h3 { font-size:19px; } .preview-image { height:210px; } .follow { gap:30px; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   </style>
 </head>
@@ -118,13 +101,13 @@
   <main id="main">
     <div class="wrap hero" id="top">
       <figure class="hero-image"><img src="assets/book.jpg" width="1596" height="2048" alt="《当AGI来敲门》实体书封面" fetchpriority="high"></figure>
-      <div class="hero-copy"><blockquote>“未来或许难以预知，<br>但我们现在如何理解它、<br>参与它，将影响它最终<br>呈现的样子。”</blockquote><p class="hero-book">《当AGI来敲门》 · 桑基韬 著</p><p class="lead">ChatGPT问世以来的关键事件、技术演进和社会思考</p><div class="actions"><a class="button primary" href="#about">了解这本书</a><a class="button" href="#reading">阅读选篇</a></div></div>
+      <div class="hero-copy"><div class="kicker">桑基韬 著 · 人民邮电出版社</div><h1>当AGI来敲门</h1><p class="lead">ChatGPT问世以来的关键事件、<br>技术演进和社会思考</p><blockquote>未来或许难以预知，但我们现在如何理解它、参与它，将影响它最终呈现的样子。</blockquote><div class="actions"><a class="button primary" href="#about">了解这本书</a><a class="button" href="#reading">阅读选篇</a></div></div>
     </div>
     <div class="timeline"><div class="wrap"><div><strong>2022.11.30—2026.11.30</strong><h2>ChatGPT四周年</h2></div><div><p class="question">这四年，AI发生了哪些变化？</p><p class="sequence">从能聊天，到能看、能听、会推理；再到自主行动。</p><p>四年间，AI不断刷新我们的认知，也开始深度改变工作、产业和日常生活。</p><p class="timeline-summary">本书以19个关键事件为起点，回看AI加速发展的四年，理解技术演进的脉络，思考它将如何影响未来。</p></div></div></div>
     <section id="about"><div class="wrap"><div class="section-heading"><h2>主要内容</h2></div><p class="section-intro">全书分为三个部分。</p><div class="parts">
-      <article class="part"><div class="part-copy"><div class="part-heading"><span class="number">01</span><div><h3>第一部分：现场</h3><div class="part-subtitle">当未来照进现实</div></div></div><p>重回ChatGPT、Sora、o1、DeepSeek-R1、Manus、OpenClaw等关键事件发生的时刻。按照基座模型、多模态模型、推理模型和Agent四条线索，记录这几年AI能力的变化。</p></div><figure class="part-figure"><img src="assets/detail/events.png" alt="第一部分四条线索的关键事件时间图" loading="lazy"><figcaption>四条线索中的关键事件</figcaption></figure></article>
-      <article class="part"><div class="part-copy"><div class="part-heading"><span class="number">02</span><div><h3>第二部分：坐标</h3><div class="part-subtitle">理解智能演进的脉络与方向</div></div></div><p>把分散的事件放入更长的发展脉络，从定位、构建、原理和演进四个角度，试着理解这些事件为什么会发生，以及接下来可能会走向哪里。</p></div><div class="part-figures"><figure class="part-figure"><img src="assets/detail/figure-02.jpg" alt="生物智能与机器智能的演进对照图" loading="lazy"></figure><figure class="part-figure"><img src="assets/detail/figure-03.jpg" alt="指令式计算架构与智能计算架构的演进对照图" loading="lazy"></figure></div></article>
-      <article class="part"><div class="part-copy"><div class="part-heading"><span class="number">03</span><div><h3>第三部分：归处</h3><div class="part-subtitle">科技与人文的交汇处</div></div></div><p>技术的问题，最后总会回到人身上。正如乔布斯说的，“没有人文关怀的科技是盲目的”。技术究竟改变了什么？当AI越来越深入地进入工作和生活，我们又该如何面对这些变化？</p></div><div class="part-excerpt"><p>“我们不会停止探索。探索到最后，我们会回到起点，并第一次真正认清这片出发之地。”</p><p>第三部分把视线从技术转向人：第9章回望点燃智能革命的“盗火者”，第10章讨论智能进入社会后带来的得与失，第11章把目光重新投向每一个个体。</p></div></article>
+      <article class="part"><div class="part-copy"><div class="part-heading"><span class="number">01</span><div><h3>第一部分：现场</h3><div class="part-subtitle">当未来照进现实</div></div></div><p>重回ChatGPT、Sora、o1、DeepSeek-R1、Manus、OpenClaw等关键事件发生的时刻。按照基座模型、多模态模型、推理模型和Agent四条线索，记录这几年AI能力的变化。</p></div></article>
+      <article class="part"><div class="part-copy"><div class="part-heading"><span class="number">02</span><div><h3>第二部分：坐标</h3><div class="part-subtitle">理解智能演进的脉络与方向</div></div></div><p>把分散的事件放入更长的发展脉络，从定位、构建、原理和演进四个角度，试着理解这些事件为什么会发生，以及接下来可能会走向哪里。</p></div></article>
+      <article class="part"><div class="part-copy"><div class="part-heading"><span class="number">03</span><div><h3>第三部分：归处</h3><div class="part-subtitle">科技与人文的交汇处</div></div></div><p>技术的问题，最后总会回到人身上。正如乔布斯说的，“没有人文关怀的科技是盲目的”。技术究竟改变了什么？当AI越来越深入地进入工作和生活，我们又该如何面对这些变化？</p></div></article>
     </div></div></section>
     <section id="features" class="features"><div class="wrap"><div class="section-heading"><h2>本书特色</h2></div>
       <div class="feature-block"><h3>记录＋回看：在持续变化中发现趋势</h3><p>书中大部分文章写于具体事件发生时，基本保留了当时的观察、感受和判断；部分章节设置“回看”，结合后续发展与整理成书时的新认识，对原有内容作补充和修正。</p><div class="feature-pair"><div><strong>当时的观察</strong><p>站在技术突破发生的时刻，记录已有的证据、提出可能的解释，也保留当时的不确定性。</p></div><div><strong>后来的回看</strong><p>重新审视曾经的观察：哪些判断得到验证，哪些认识需要修正，又有哪些新的问题值得思考？</p></div></div><p class="feature-note">记录当时的观察，保留当时的不确定性，并在后来的时间里回看、修正，也许正是理解当下变化的一种方式。原文和各篇“回看”均注明写作时间，留下认识变化的痕迹。</p></div>
