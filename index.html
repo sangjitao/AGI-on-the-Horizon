@@ -84,6 +84,21 @@
 
     .preview-title { font-weight:600; }
     .preview-label,.preview-action { font-weight:500; }
+    .reading-nav { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 34px; }
+    .reading-nav a { border:1px solid #d6e1ed; border-radius:999px; padding:7px 16px; color:#365778; font-size:14px; background:white; }
+    .reading-nav a:hover { border-color:#7699bd; background:#eef4fa; }
+    .reading-group { display:grid; grid-template-columns:230px minmax(0,1fr); gap:35px; padding:28px 0; border-top:1px solid #dce5ef; scroll-margin-top:22px; }
+    .reading-group:last-child { border-bottom:1px solid #dce5ef; }
+    .reading-group h3 { font-size:20px; font-weight:600; color:#244769; line-height:1.5; }
+    .reading-group .group-sub { font-size:14px; color:var(--muted); margin-top:3px; }
+    .reading-list { display:grid; gap:0; }
+    .reading-list a { display:flex; justify-content:space-between; align-items:baseline; gap:24px; border-bottom:1px solid #e5ebf2; padding:11px 0 13px; color:#263c58; line-height:1.6; }
+    .reading-list a:first-child { padding-top:0; }
+    .reading-list a:last-child { border-bottom:0; padding-bottom:0; }
+    .reading-list a:hover .reading-title { color:#16578f; text-decoration:underline; text-underline-offset:4px; }
+    .reading-title { font-size:16px; font-weight:500; }
+    .reading-meta { color:#71819a; font-size:14px; white-space:nowrap; }
+    .reading-meta::after { content:' ↗'; }
     .follow { display:grid; grid-template-columns:1fr 1fr; gap:64px; }
     .follow h2 { margin:9px 0 17px; font-size:25px; font-weight:500; }
     .follow p { color:var(--muted); font-size:15px; margin-bottom:14px; }
@@ -91,7 +106,7 @@
     footer { border-top:1px solid var(--line); padding:27px 0 38px; color:#7a8798; font-size:13px; }
     footer .wrap { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
     @media(max-width:850px) { .hero { gap:30px; } .timeline .wrap { grid-template-columns:1fr; gap:23px; } .part-copy { grid-template-columns:280px 1fr; gap:25px; } .preview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media(max-width:600px) { .wrap { width:calc(100% - 40px); } .nav { flex-direction:column; align-items:flex-start; gap:10px; padding:18px 0; } nav { gap:8px 17px; font-size:13px; } .hero { grid-template-columns:1fr; gap:25px; padding:30px 0 48px; } .hero-image { width:230px; } .hero h1 { font-size:34px; margin:10px 0 12px; } .lead { font-size:16px; } .hero-copy blockquote { margin:22px 0; font-size:18px; } .timeline .wrap { padding:30px 0 34px; } section { padding:48px 0; } .section-heading h2 { font-size:25px; } .part-copy { grid-template-columns:1fr; gap:15px; } .part { padding:24px 0; } .part-subtitle { margin-top:3px; } .feature-pair,.feature-pair.three,.preview-grid,.follow { grid-template-columns:1fr; } .feature-pair { gap:20px; } .feature-block h3 { font-size:19px; } .preview-image { height:210px; } .follow { gap:30px; } }
+    @media(max-width:600px) { .wrap { width:calc(100% - 40px); } .nav { flex-direction:column; align-items:flex-start; gap:10px; padding:18px 0; } nav { gap:8px 17px; font-size:13px; } .hero { grid-template-columns:1fr; gap:25px; padding:30px 0 48px; } .hero-image { width:230px; } .hero h1 { font-size:34px; margin:10px 0 12px; } .lead { font-size:16px; } .hero-copy blockquote { margin:22px 0; font-size:18px; } .timeline .wrap { padding:30px 0 34px; } section { padding:48px 0; } .section-heading h2 { font-size:25px; } .part-copy { grid-template-columns:1fr; gap:15px; } .part { padding:24px 0; } .part-subtitle { margin-top:3px; } .feature-pair,.feature-pair.three,.preview-grid,.follow { grid-template-columns:1fr; } .feature-pair { gap:20px; } .feature-block h3 { font-size:19px; } .preview-image { height:210px; } .reading-group { grid-template-columns:1fr; gap:16px; } .reading-list a { gap:8px; } .reading-meta { font-size:13px; } .follow { gap:30px; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   </style>
 </head>
@@ -113,16 +128,33 @@
       <div class="feature-block"><h3>记录＋回看：在持续变化中发现趋势</h3><p>书中大部分文章写于具体事件发生时，基本保留了当时的观察、感受和判断；部分章节设置“回看”，结合后续发展与整理成书时的新认识，对原有内容作补充和修正。</p><div class="feature-pair"><div><strong>当时的观察</strong><p>站在技术突破发生的时刻，记录已有的证据、提出可能的解释，也保留当时的不确定性。</p></div><div><strong>后来的回看</strong><p>重新审视曾经的观察：哪些判断得到验证，哪些认识需要修正，又有哪些新的问题值得思考？</p></div></div><p class="feature-note">记录当时的观察，保留当时的不确定性，并在后来的时间里回看、修正，也许正是理解当下变化的一种方式。原文和各篇“回看”均注明写作时间，留下认识变化的痕迹。</p></div>
       <div class="feature-block"><h3>兼顾技术深度与科普性，为不同读者留下入口</h3><p>全书共11章，涵盖关键事件、技术分析与社会思考，并提供多种阅读方式。</p><div class="feature-pair three"><div><strong>分级阅读</strong><p>对具有一定技术门槛的章节进行标注，方便不同背景的读者选择。</p></div><div><strong>关联阅读</strong><p>在关键事件后提供阅读建议，帮助读者从事件进入相关技术专题。</p></div><div><strong>术语附录</strong><p>整理关键术语、中英文译法与相近概念的区别，便于查阅。</p></div></div><p class="feature-note">无论是AI研究者、科技行业从业者，还是关心技术趋势与社会变化的读者，都可以找到适合自己的阅读路径。</p></div>
     </div></section>
-    <section id="reading" class="preview-area"><div class="wrap"><div class="section-heading"><h2>书中选读</h2></div><p class="section-intro">以下页面截自最终印刷版。可以先读前言和目录，再从三个部分、两篇“回看”或术语附录进入。每份 PDF 均保留原书版式，可在浏览器中直接打开。</p><div class="preview-grid">
-      <article class="preview-card"><a href="assets/previews/foreword.pdf" target="_blank" rel="noopener" aria-label="阅读前言，PDF第5至8页"><div class="preview-image"><img src="assets/thumbs/foreword.jpg" alt="前言第一页缩略图" loading="lazy"></div><div class="preview-body"><span class="preview-label">写在前面 · PDF 5—8页</span><h3 class="preview-title">前言</h3><p>为什么要把几年的记录整理成书，又如何处理旧文与后来的回看。</p><span class="preview-action">打开选读 PDF ↗</span></div></a></article>
-      <article class="preview-card"><a href="assets/previews/contents.pdf" target="_blank" rel="noopener" aria-label="阅读目录，PDF第9至14页"><div class="preview-image"><img src="assets/thumbs/contents.jpg" alt="目录第一页缩略图" loading="lazy"></div><div class="preview-body"><span class="preview-label">全书结构 · PDF 9—14页</span><h3 class="preview-title">目录</h3><p>从感兴趣的事件或问题出发，找到自己的阅读路径。</p><span class="preview-action">打开选读 PDF ↗</span></div></a></article>
-      <article class="preview-card"><a href="assets/previews/part-one.pdf" target="_blank" rel="noopener" aria-label="阅读第一部分选篇，PDF第15至23页"><div class="preview-image"><img src="assets/thumbs/part-one.jpg" alt="第一部分扉页缩略图" loading="lazy"></div><div class="preview-body"><span class="preview-label">第一部分 · PDF 15—23页</span><h3 class="preview-title">现场：基座模型“能聊天”</h3><p>保留第一部分扉页，从 ChatGPT、GPT-4 等事件读起。</p><span class="preview-action">打开选读 PDF ↗</span></div></a></article>
-      <article class="preview-card"><a href="assets/previews/part-two.pdf" target="_blank" rel="noopener" aria-label="阅读第二部分选篇，扉页及第6.4节"><div class="preview-image"><img src="assets/thumbs/part-two.jpg" alt="第二部分扉页缩略图" loading="lazy"></div><div class="preview-body"><span class="preview-label">第二部分 · PDF 105、165—173页</span><h3 class="preview-title">坐标：Agent的发展</h3><p>保留第二部分扉页，选读6.4节“从能力内化到系统闭环”。</p><span class="preview-action">打开选读 PDF ↗</span></div></a></article>
-      <article class="preview-card"><a href="assets/previews/part-three.pdf" target="_blank" rel="noopener" aria-label="阅读第三部分选篇，PDF第227至240页"><div class="preview-image"><img src="assets/thumbs/part-three.jpg" alt="第三部分扉页缩略图" loading="lazy"></div><div class="preview-body"><span class="preview-label">第三部分 · PDF 227—240页</span><h3 class="preview-title">归处：智能的“盗火者”</h3><p>保留第三部分扉页，选读第9章全章。</p><span class="preview-action">打开选读 PDF ↗</span></div></a></article>
-
-      <article class="preview-card"><a href="assets/previews/retrospectives.pdf" target="_blank" rel="noopener" aria-label="阅读3.2.4与4.3.4两篇回看"><div class="preview-image"><img src="assets/thumbs/retrospectives.jpg" alt="3.2.4回看第一页缩略图" loading="lazy"></div><div class="preview-body"><span class="preview-label">回看 · PDF 61—62、97—99页</span><h3 class="preview-title">回看：两篇选读</h3><p>3.2.4 苦涩的教训，不止一次<br>4.3.4 GUI Agent，“小甜甜”成了“牛夫人”</p><span class="preview-action">打开选读 PDF ↗</span></div></a></article>
-      <article class="preview-card"><a href="assets/previews/appendix.pdf" target="_blank" rel="noopener" aria-label="阅读附录A：译法、术语与概念辨析"><div class="preview-image"><img src="assets/thumbs/appendix.jpg" alt="附录A第一页缩略图" loading="lazy"></div><div class="preview-body"><span class="preview-label">附录 · PDF 275—284页</span><h3 class="preview-title">译法、术语与概念辨析</h3><p>附录A全文：英文术语的译法、关键技术概念，以及相近概念之间的区别。</p><span class="preview-action">打开选读 PDF ↗</span></div></a></article>
-    </div><p class="preview-note">这里的页码指原始印刷版 PDF 页序，和书内印刷页码不同；第二部分选篇在扉页后跳至6.4节。“回看”按原书整页选取，页边保留少量相邻章节文字。</p></div></section>
+    <section id="reading" class="preview-area"><div class="wrap"><div class="section-heading"><h2>书中选读</h2></div>
+      <nav class="reading-nav" aria-label="选读索引"><a href="#read-start">前言与目录</a><a href="#read-one">现场</a><a href="#read-two">坐标</a><a href="#read-three">归处</a><a href="#read-lookback">回看</a><a href="#read-appendix">附录</a></nav>
+      <div class="reading-group" id="read-start"><div><h3>从这里开始</h3></div><div class="reading-list">
+        <a href="assets/previews/foreword.pdf" target="_blank" rel="noopener"><span class="reading-title">前言</span><span class="reading-meta">试读</span></a>
+        <a href="assets/previews/contents.pdf" target="_blank" rel="noopener"><span class="reading-title">目录</span><span class="reading-meta">试读</span></a>
+      </div></div>
+      <div class="reading-group" id="read-one"><div><h3>第一部分 · 现场</h3><p class="group-sub">当未来照进现实</p></div><div class="reading-list">
+        <a href="assets/previews/part-one.pdf" target="_blank" rel="noopener"><span class="reading-title">第一部分开篇 · 基座模型“能聊天”</span><span class="reading-meta">试读</span></a>
+        <a href="assets/previews/chapter-four.pdf" target="_blank" rel="noopener"><span class="reading-title">第4章 Agent：“能代你行动” · 4.1 主要事件概览</span><span class="reading-meta">试读</span></a>
+      </div></div>
+      <div class="reading-group" id="read-two"><div><h3>第二部分 · 坐标</h3><p class="group-sub">理解智能演进的脉络与方向</p></div><div class="reading-list">
+        <a href="assets/previews/part-two.pdf#page=1" target="_blank" rel="noopener"><span class="reading-title">第二部分开篇</span><span class="reading-meta">试读</span></a>
+        <a href="assets/previews/chapter-five.pdf" target="_blank" rel="noopener"><span class="reading-title">第5章 定位：从工具到工具的使用者 · 5.1</span><span class="reading-meta">试读</span></a>
+        <a href="assets/previews/part-two.pdf#page=2" target="_blank" rel="noopener"><span class="reading-title">6.4 Agent的发展：从能力内化到系统闭环</span><span class="reading-meta">试读</span></a>
+      </div></div>
+      <div class="reading-group" id="read-three"><div><h3>第三部分 · 归处</h3><p class="group-sub">科技与人文的交汇处</p></div><div class="reading-list">
+        <a href="assets/previews/part-three.pdf" target="_blank" rel="noopener"><span class="reading-title">第三部分开篇 · 第9章 智能的“盗火者”</span><span class="reading-meta">试读</span></a>
+        <a href="assets/previews/section-11-2.pdf" target="_blank" rel="noopener"><span class="reading-title">11.2 当AI接管了大部分工作时，人的价值是什么</span><span class="reading-meta">试读</span></a>
+      </div></div>
+      <div class="reading-group" id="read-lookback"><div><h3>回看</h3></div><div class="reading-list">
+        <a href="assets/previews/lookback-3-2-4.pdf" target="_blank" rel="noopener"><span class="reading-title">3.2.4 苦涩的教训，不止一次</span><span class="reading-meta">试读</span></a>
+        <a href="assets/previews/lookback-4-3-4.pdf" target="_blank" rel="noopener"><span class="reading-title">4.3.4 GUI Agent，“小甜甜”成了“牛夫人”</span><span class="reading-meta">试读</span></a>
+      </div></div>
+      <div class="reading-group" id="read-appendix"><div><h3>附录</h3></div><div class="reading-list">
+        <a href="assets/previews/appendix.pdf" target="_blank" rel="noopener"><span class="reading-title">附录A 译法、术语与概念辨析</span><span class="reading-meta">试读</span></a>
+      </div></div>
+    </div></section>
     <section><div class="wrap follow"><div id="updates"><div class="kicker">AFTER PUBLICATION</div><h2>出版后的记录</h2><p>公众号还会继续更新文章。这里将按书中的脉络，整理值得补充的事件、技术进展和新的思考；对于已经写过的话题，也会适时再做回看。</p><p>书中相关事件与产品进展的整理截至2026年7月31日。后来的变化和经核实的勘误将另行注明时间，不混入原文。</p></div><div id="exchange"><div class="kicker">READERS</div><h2>勘误与讨论</h2><p>如果发现事实错误，或对书中的技术分析和观点有不同理解，欢迎写明页码、原文和依据。讨论会被保存下来，为后续回看和可能的修订提供线索。</p><div class="actions"><a class="button primary" href="https://github.com/sangjitao/AGI-on-the-Horizon/issues/new?template=feedback.md">提交勘误或建议</a><a class="button" href="https://github.com/sangjitao/AGI-on-the-Horizon/issues">查看读者讨论</a></div></div></div></section>
   </main>
   <footer><div class="wrap"><span>© 2026 桑基韬 · 《当AGI来敲门》</span><a class="text-link" href="https://github.com/sangjitao/AGI-on-the-Horizon">项目仓库</a></div></footer>
