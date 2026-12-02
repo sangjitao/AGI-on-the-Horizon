@@ -8,10 +8,10 @@
 
 网站按章节提供印刷版选读：[打开选读索引](https://sangjitao.github.io/AGI-on-the-Horizon/#reading)。包括前言、目录，三个部分的开篇与选节，三篇“回看”，以及附录A。新增第4章与4.1、第5章与5.1、11.2；3.2.4、4.3.4和4.4.3可分别打开。
 
-书中相关事件与产品进展的整理截至2026年7月31日。此后的补充与回看在[书外更新](https://sangjitao.github.io/AGI-on-the-Horizon/#updates)中按书中脉络整理：
+书中相关事件与产品进展的整理截至2026年7月31日。此后的补充与回看在[记录与回看](https://sangjitao.github.io/AGI-on-the-Horizon/index.html#updates)中按书中脉络整理：
 
-- 第二部分「坐标」补记：[从人工设计到自主改进](https://sangjitao.github.io/AGI-on-the-Horizon/rsi.html)，讨论持续学习与递归自改进。
-- 6.4「Agent 的发展」回看：[环境也需要持续更新](https://sangjitao.github.io/AGI-on-the-Horizon/environment.html)，补充环境更新路径、技术框架与下半场公式。
+- 6.4「Agent 的发展」回看：[Agent 的下半场：让环境随经验演进](https://sangjitao.github.io/AGI-on-the-Horizon/environment.html)，补充环境更新路径、技术框架与公式。
+- 第二部分「坐标」补记：[AI：从“人工智能”（Artificial Intelligence）到“自主智能”（Autonomous Intelligence）](https://sangjitao.github.io/AGI-on-the-Horizon/rsi.html)，讨论持续学习与递归自改进。
 
 欢迎在 [Issues](https://github.com/sangjitao/AGI-on-the-Horizon/issues) 提供资料或讨论书中的分析；勘误请尽量注明页码、原文、问题和可核对的依据。
 
