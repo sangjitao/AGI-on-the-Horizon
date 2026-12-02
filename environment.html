@@ -3,50 +3,34 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f8fb">
-  <meta name="description" content="《当AGI来敲门》6.4节“Agent的发展”的后续回看：让任务环境随运行经验演进，重新解释Agent下半场的技术框架与公式。">
-  <title>Agent 的下半场：让环境随经验演进｜当AGI来敲门 · 2026 年回看</title>
-  <link rel="stylesheet" href="article.css">
+  <meta name="description" content="回看《当AGI来敲门》6.4节：智能体环境的持续学习，从环境 scaling 到 Agent 技术框架。">
+  <title>回看：智能体环境的持续学习｜当AGI来敲门</title>
+  <link rel="stylesheet" href="article.css?v=22">
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
-  <header><div class="wrap nav"><a class="brand" href="index.html">当AGI来敲门</a><a class="back" href="index.html#updates">返回记录与回看 ↗</a></div></header>
+  <header><div class="wrap nav"><a class="brand" href="index.html">当AGI来敲门</a><a class="back" href="index.html#updates">返回持续更新 ↗</a></div></header>
   <main id="main" class="wrap">
-    <p class="eyebrow">6.4「Agent 的发展」· 2026 年回看</p>
-    <h1 class="article-title">Agent 的下半场：让环境随经验演进</h1>
-    <p class="dek">Agent 的学习需要可交互的任务环境。运行中发现的新问题，是否也能改变下一轮训练所用的环境？</p>
+    <p class="eyebrow">6.4「Agent 的发展」· 回看</p>
+    <h1 class="article-title">回看：智能体环境的持续学习</h1>
+    <p class="dek">书中谈 Agent 的“下半场”，把持续学习放在整个系统之上。现在回看，环境也应明确成为持续更新的对象。</p>
     <div class="meta">桑基韬 · 2026 年 12 月</div>
     <article class="article-body">
-      <p>在书中 6.4 节，我把 Agent 的发展概括为模型能力、强化学习、任务环境与运行支持的结合，并把持续学习放在整个系统之上。当时已经谈到：运行产生的反馈可以用于更新模型、Harness，也可以用于调整任务分布和模拟环境。现在回看，我觉得有必要把环境的这一面再往前推一步。它不只是提供训练任务的地方，本身也是需要持续修正的对象。</p>
+      <p>从模型规模、数据，到推理时计算，scaling 的对象一直在变化。智能体要在任务中行动，还需要一个能够交互、提供反馈的环境。环境 scaling 所关心的，是任务、状态和反馈能否随系统能力一起扩展，并覆盖真实使用中遇到的新情况。</p>
+      <figure class="figure source-figure"><img src="assets/updates/scaling.png" width="1440" height="305" alt="从模型规模 Scaling、数据 Scaling、Test-time Scaling 到环境 Scaling 的演进线" loading="lazy"></figure>
+      <p>这不是简单地增加练习题。智能体可能在真实任务中遇到新的约束、界面状态或失败路径；如果训练环境没有相应状态，或者把失败误判为成功，已有经验便难以转化为可靠的行动能力。运行轨迹因此也能帮助我们修正环境本身。</p>
 
-      <h2>为什么环境需要更新</h2>
-      <p>模型的训练可以依靠大量静态数据，而 Agent 要在状态不断变化的任务中行动。它需要知道某一步之后发生了什么，是否达到了目标，失败能不能重试。这样的经验取决于环境能否给出可信的状态转移和反馈。环境如果只覆盖少数理想情形，Agent 学到的行动策略也容易在真实任务中失效。</p>
-      <p>因此，所谓环境的扩展，不只是积累更多任务。更有价值的是让它覆盖新的状态、约束和失败路径，并及时修正不准确的反馈。比如 GUI Agent 在真实应用里遇到权限弹窗、界面变化，或者一条看似成功、实际没有保存结果的操作轨迹。这些失败提示我们：原来的训练环境可能少了一类状态，或者验证器误判了成功。把缺口转化为可复现的任务，再检验状态转移和结果判定，才能让下一轮训练真正用上这段经验。</p>
-
-      <h2>把环境放进闭环</h2>
-      <figure class="figure">
-        <div class="framework" role="img" aria-label="第一层：构建任务环境，产生交互经验，供强化学习训练模型；模型与运行支持组成智能体系统并与真实任务交互。第二层：从执行轨迹和结果反馈中提取新经验，持续更新环境、模型与运行支持。">
-          <div class="cell"><b>任务环境 Env</b><small>任务、状态转移、反馈与验证</small></div>
-          <div class="cell"><b>交互经验</b><small>尝试、失败、结果与轨迹</small></div>
-          <div class="cell"><b>强化学习 RL</b><small>从可验证的经验中改进行动</small></div>
-          <div class="arrow">↓ 能力形成与运行支持</div>
-          <div class="cell wide"><b>Agent 系统：模型 LLM × Harness</b><small>模型作出判断和行动；Harness 提供工具、记忆、路由、权限与验证等运行支持。</small></div>
-          <div class="arrow">↓ 真实任务中的执行轨迹与结果反馈　↻　持续学习 CL</div>
-          <div class="cell three"><b>更新环境</b><small>补充状态、任务与反馈</small></div>
-          <div class="cell three"><b>更新模型</b><small>修正判断与行动能力</small></div>
-          <div class="cell three"><b>更新 Harness</b><small>沉淀 Skill、工具与规则</small></div>
-        </div>
-        <figcaption>Agent 技术框架的两层：先构建环境与训练能力，再让运行经验反过来更新整个系统。</figcaption>
-      </figure>
-      <p>图中的“环境”主要指<strong>训练所依赖的任务环境</strong>：任务从哪里来，行动会使状态怎样变化，什么结果可以被验证。Harness 则是 Agent 在运行时使用的支持系统，负责组织工具、记忆、Skill 和执行边界。两者会相互影响，但承担的工作不同。</p>
-      <p>更新环境需要一条可检验的路径：从实际轨迹里找出能力缺口，构造或修正相应场景，在仿真与真实任务之间核对关键状态和反馈，再用新场景训练与评测。环境也会有偏差；若它把错误的结果判成成功，更密集的训练只会放大这个问题。</p>
+      <h2>环境进入持续学习的闭环</h2>
+      <figure class="figure source-figure wide-figure"><img src="assets/updates/framework.png" width="1440" height="810" alt="Agent 技术框架：环境构建、交互采样和强化学习形成模型与 Harness；持续学习依据运行经验更新环境、模型和 Harness" loading="lazy"></figure>
+      <p>框架的上半层描述能力怎样形成：构建任务环境，从交互中采样经验，借助强化学习改进模型，再由模型与 Harness 组成可运行的 Agent。Harness 管理工具、记忆、Skill 等运行机制；环境则规定任务如何展开、行动之后状态怎样变化、结果如何反馈。</p>
+      <p>下半层是我现在更想强调的部分。Agent 执行任务留下的轨迹，可以指向三种不同的修订：模型的判断与行动需要改进，Harness 的工具或流程需要调整，或者环境缺少了某类任务、状态和验证。持续学习要能辨认这些问题，并把修订带入下一轮训练与运行。环境的反馈若有偏差，也需要先核对，再用来训练。</p>
 
       <h2>再看“下半场”的公式</h2>
-      <figure class="figure"><div class="formula">[(LLM + RL + Env) × Harness]<sup>CL</sup></div><figcaption>在书中 6.4 节的写法中，这里用的是 Task；改写为 Env，是为了强调承载任务的交互环境及其状态、反馈与验证。这个式子是概念框架，并非可计算的等式。</figcaption></figure>
-      <p>LLM 是模型已有的知识与能力；RL 让它在交互和反馈中学会行动；Env 决定它能遇到什么任务，以及能否看清行动的后果。Harness 将模型的能力组织成可以长程运行的 Agent。上标 CL 表示持续学习作用于整个系统：新经验既可用于改进模型，也可沉淀为 Harness 中的 Skill 和规则，还可以反过来修订任务环境。更新不必每次同时发生在三处，关键是知道问题出在哪里，并能验证修订是否真的有效。</p>
-      <p>我用汽车作过一个类比：发动机对应模型，整车的控制与安全系统对应 Harness，道路与路况对应任务环境。只换发动机，车辆未必就能在复杂道路上可靠行驶。现在我想补上后半句：行驶记录不仅帮助改进发动机和整车，也能告诉我们训练场缺少了哪种道路、哪处标识会误导判断。持续学习所更新的，应该包括下一次练习所面对的环境。</p>
-      <p>这也是我对 Agent“下半场”的一层新理解：系统不只是从已有环境里获取经验，还应让经验反过来改变环境。环境与模型、Harness 一起进入改进循环，Agent 才有机会面对不断变化的真实任务。</p>
+      <figure class="figure source-figure wide-figure"><img src="assets/updates/analogy.png" width="1440" height="810" alt="Agent 下半场的概念公式：LLM、RL 与 Env 结合 Harness，在 CL 持续学习中演进；汽车类比对应发动机、整车与道路" loading="lazy"></figure>
+      <p>图中的式子把 LLM、RL、Env、Harness 和 CL 放在一起，是帮助理解系统构成的概念表达。书中原先写作 Task；这里用 Env，是为了把承载任务的状态、反馈与验证也纳入视野。CL 作用于整个系统，并不意味着每次更新都要同时改动所有部分。</p>
+      <p>汽车的类比也可以这样读：模型像发动机，Harness 像把发动机组织成整车的系统，环境像道路与路况。行驶记录既可能说明发动机或整车哪里需要调整，也可能暴露练习道路遗漏了什么。把这些缺口带回环境，下一轮学习才有机会面对更接近真实任务的情况。这是我对 Agent“下半场”的补充理解。</p>
     </article>
-    <div class="related"><a href="index.html#read-two">阅读原书 6.4 节选篇 →</a><a href="rsi.html">第二部分补记：AI 从“人工智能”到“自主智能”</a></div>
+    <div class="related"><a href="index.html#read-two">阅读原书 6.4 节选篇 →</a><a href="rsi.html">AI: 从“人工”智能到“自主”智能 →</a></div>
   </main>
   <footer><div class="wrap">© 2026 桑基韬 · 《当AGI来敲门》</div></footer>
 </body>
