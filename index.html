@@ -103,10 +103,25 @@
     .follow h2 { margin:9px 0 17px; font-size:25px; font-weight:500; }
     .follow p { color:var(--muted); font-size:15px; margin-bottom:14px; }
     .follow .actions { margin-top:23px; }
+    .updates-area { background:#fff; }
+    .updates-intro { max-width:760px; color:var(--muted); font-size:15px; margin:12px 0 28px; }
+    .updates-list { border-top:1px solid var(--line); }
+    .update-item { display:grid; grid-template-columns:205px minmax(0,1fr) 32px; gap:30px; align-items:start; padding:29px 0 31px; border-bottom:1px solid var(--line); }
+    .update-tag { font-size:13px; color:#597b9c; line-height:1.7; }
+    .update-item h3 { color:#244769; font-weight:600; font-size:21px; line-height:1.55; margin:0 0 7px; }
+    .update-item p { color:var(--muted); font-size:15px; margin:0; }
+    .update-arrow { color:#6287aa; font-size:21px; text-align:right; }
+    .update-item:hover h3 { color:#16578f; text-decoration:underline; text-underline-offset:4px; }
+    .exchange-area { background:#f8fafd; border-top:1px solid var(--line); }
+    .exchange-area .wrap { max-width:1080px; }
+    .exchange-area h2 { font-size:25px; font-weight:500; margin:9px 0 15px; }
+    .exchange-area p { max-width:750px; color:var(--muted); font-size:15px; }
+    .exchange-area .actions { margin-top:24px; }
     footer { border-top:1px solid var(--line); padding:27px 0 38px; color:#7a8798; font-size:13px; }
     footer .wrap { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
     @media(max-width:850px) { .hero { gap:30px; } .timeline .wrap { grid-template-columns:1fr; gap:23px; } .part-copy { grid-template-columns:280px 1fr; gap:25px; } .preview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:600px) { .wrap { width:calc(100% - 40px); } .nav { flex-direction:column; align-items:flex-start; gap:10px; padding:18px 0; } nav { gap:8px 17px; font-size:13px; } .hero { grid-template-columns:1fr; gap:25px; padding:30px 0 48px; } .hero-image { width:230px; } .hero h1 { font-size:34px; margin:10px 0 12px; } .lead { font-size:16px; } .hero-copy blockquote { margin:22px 0; font-size:18px; } .timeline .wrap { padding:30px 0 34px; } section { padding:48px 0; } .section-heading h2 { font-size:25px; } .part-copy { grid-template-columns:1fr; gap:15px; } .part { padding:24px 0; } .part-subtitle { margin-top:3px; } .feature-pair,.feature-pair.three,.preview-grid,.follow { grid-template-columns:1fr; } .feature-pair { gap:20px; } .feature-block h3 { font-size:19px; } .preview-image { height:210px; } .reading-group { grid-template-columns:1fr; gap:16px; } .reading-list a { gap:8px; } .reading-meta { font-size:13px; } .follow { gap:30px; } }
+    @media(max-width:600px) { .update-item { grid-template-columns:1fr 24px; gap:5px 15px; padding:23px 0; } .update-tag { grid-column:1/-1; } .update-item h3 { font-size:19px; } .update-arrow { grid-column:2; grid-row:2; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   </style>
 </head>
@@ -156,7 +171,8 @@
         <a href="assets/previews/appendix.pdf" target="_blank" rel="noopener"><span class="reading-title">附录A 译法、术语与概念辨析</span><span class="reading-meta">试读</span></a>
       </div></div>
     </div></section>
-    <section><div class="wrap follow"><div id="updates"><div class="kicker">AFTER PUBLICATION</div><h2>出版后的记录</h2><p>公众号还会继续更新文章。这里将按书中的脉络，整理值得补充的事件、技术进展和新的思考；对于已经写过的话题，也会适时再做回看。</p><p>书中相关事件与产品进展的整理截至2026年7月31日。后来的变化和经核实的勘误将另行注明时间，不混入原文。</p></div><div id="exchange"><div class="kicker">READERS</div><h2>勘误与讨论</h2><p>如果发现事实错误，或对书中的技术分析和观点有不同理解，欢迎写明页码、原文和依据。讨论会被保存下来，为后续回看和可能的修订提供线索。</p><div class="actions"><a class="button primary" href="https://github.com/sangjitao/AGI-on-the-Horizon/issues/new?template=feedback.md">提交勘误或建议</a><a class="button" href="https://github.com/sangjitao/AGI-on-the-Horizon/issues">查看读者讨论</a></div></div></div></section>
+    <section class="updates-area" id="updates"><div class="wrap"><div class="kicker">AFTER PUBLICATION</div><div class="section-heading"><h2>书外更新</h2></div><p class="updates-intro">沿着书中的脉络，继续记录值得讨论的技术进展与想法，也回看书中已有的判断。新文章和原书选篇分别标明，方便对照阅读。</p><div class="updates-list"><a class="update-item" href="rsi.html"><div class="update-tag">第二部分「坐标」· 补记<br>2026 年 12 月</div><div><h3>从人工设计到自主改进</h3><p>从规则、表示与任务，走向反馈、评价和训练系统；讨论递归自改进与持续学习的关系。</p></div><span class="update-arrow" aria-hidden="true">↗</span></a><a class="update-item" href="environment.html"><div class="update-tag">6.4「Agent 的发展」· 回看<br>2026 年 12 月</div><div><h3>环境也需要持续更新</h3><p>运行经验如何反过来修订任务环境；重新梳理 Agent 技术框架、汽车类比与“下半场”公式。</p></div><span class="update-arrow" aria-hidden="true">↗</span></a></div></div></section>
+    <section class="exchange-area" id="exchange"><div class="wrap"><div class="kicker">READERS</div><h2>勘误与讨论</h2><p>如果发现事实错误，或对书中的技术分析和观点有不同理解，欢迎写明页码、原文和依据。讨论会被保存下来，为后续回看和可能的修订提供线索。</p><div class="actions"><a class="button primary" href="https://github.com/sangjitao/AGI-on-the-Horizon/issues/new?template=feedback.md">提交勘误或建议</a><a class="button" href="https://github.com/sangjitao/AGI-on-the-Horizon/issues">查看读者讨论</a></div></div></section>
   </main>
   <footer><div class="wrap"><span>© 2026 桑基韬 · 《当AGI来敲门》</span><a class="text-link" href="https://github.com/sangjitao/AGI-on-the-Horizon">项目仓库</a></div></footer>
 </body>
