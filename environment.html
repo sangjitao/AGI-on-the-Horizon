@@ -17,16 +17,16 @@
     <div class="meta">桑基韬 · 2026 年 12 月</div>
     <article class="article-body">
       <p>从模型规模、数据，到推理时计算，scaling 的对象一直在变化。智能体要在任务中行动，还需要一个能够交互、提供反馈的环境。环境 scaling 所关心的，是任务、状态和反馈能否随系统能力一起扩展，并覆盖真实使用中遇到的新情况。</p>
-      <figure class="figure source-figure"><img src="assets/updates/scaling.png" width="1440" height="305" alt="从模型规模 Scaling、数据 Scaling、Test-time Scaling 到环境 Scaling 的演进线" loading="lazy"></figure>
+      <figure class="figure source-figure"><img src="assets/updates/scaling.png?v=2" width="1300" height="145" alt="从模型规模 Scaling、数据 Scaling、Test-time Scaling 到环境 Scaling 的演进线" loading="lazy"></figure>
       <p>这不是简单地增加练习题。智能体可能在真实任务中遇到新的约束、界面状态或失败路径；如果训练环境没有相应状态，或者把失败误判为成功，已有经验便难以转化为可靠的行动能力。运行轨迹因此也能帮助我们修正环境本身。</p>
 
       <h2>环境进入持续学习的闭环</h2>
-      <figure class="figure source-figure wide-figure"><img src="assets/updates/framework.png" width="1440" height="810" alt="Agent 技术框架：环境构建、交互采样和强化学习形成模型与 Harness；持续学习依据运行经验更新环境、模型和 Harness" loading="lazy"></figure>
+      <figure class="figure source-figure wide-figure"><img src="assets/updates/framework.png?v=2" width="1232" height="612" alt="Agent 技术框架：环境构建、交互采样和强化学习形成模型与 Harness；持续学习依据运行经验更新环境、模型和 Harness" loading="lazy"></figure>
       <p>框架的上半层描述能力怎样形成：构建任务环境，从交互中采样经验，借助强化学习改进模型，再由模型与 Harness 组成可运行的 Agent。Harness 管理工具、记忆、Skill 等运行机制；环境则规定任务如何展开、行动之后状态怎样变化、结果如何反馈。</p>
       <p>下半层是我现在更想强调的部分。Agent 执行任务留下的轨迹，可以指向三种不同的修订：模型的判断与行动需要改进，Harness 的工具或流程需要调整，或者环境缺少了某类任务、状态和验证。持续学习要能辨认这些问题，并把修订带入下一轮训练与运行。环境的反馈若有偏差，也需要先核对，再用来训练。</p>
 
       <h2>再看“下半场”的公式</h2>
-      <figure class="figure source-figure wide-figure"><img src="assets/updates/analogy.png" width="1440" height="810" alt="Agent 下半场的概念公式：LLM、RL 与 Env 结合 Harness，在 CL 持续学习中演进；汽车类比对应发动机、整车与道路" loading="lazy"></figure>
+      <figure class="figure source-figure wide-figure"><img src="assets/updates/analogy.png?v=2" width="1015" height="630" alt="Agent 下半场的概念公式：LLM、RL 与 Env 结合 Harness，在 CL 持续学习中演进；汽车类比对应发动机、整车与道路" loading="lazy"></figure>
       <p>图中的式子把 LLM、RL、Env、Harness 和 CL 放在一起，是帮助理解系统构成的概念表达。书中原先写作 Task；这里用 Env，是为了把承载任务的状态、反馈与验证也纳入视野。CL 作用于整个系统，并不意味着每次更新都要同时改动所有部分。</p>
       <p>汽车的类比也可以这样读：模型像发动机，Harness 像把发动机组织成整车的系统，环境像道路与路况。行驶记录既可能说明发动机或整车哪里需要调整，也可能暴露练习道路遗漏了什么。把这些缺口带回环境，下一轮学习才有机会面对更接近真实任务的情况。这是我对 Agent“下半场”的补充理解。</p>
     </article>
