@@ -10,8 +10,8 @@
 
 书中相关事件与产品进展的整理截至2026年7月31日。此后的补充与回看在[持续更新](https://sangjitao.github.io/AGI-on-the-Horizon/index.html#updates)中按书中脉络整理：
 
-- 6.4「Agent 的发展」回看：[回看：智能体环境的持续学习](https://sangjitao.github.io/AGI-on-the-Horizon/environment.html)，从环境 scaling 到 Agent 技术框架，补充环境更新的理解。
-- 第二部分「坐标」补充：[AI: 从“人工”智能(Artificial Intelligence) 到“自主”智能 (Autonomous Intelligence)](https://sangjitao.github.io/AGI-on-the-Horizon/rsi.html)，沿着人工设计到自主内生的线索，讨论规则、表示、任务、反馈与训练系统。
+- 6.4「Agent 的发展」回看：[回看：从模型扩展到环境扩展](https://sangjitao.github.io/AGI-on-the-Horizon/environment.html)，从环境 scaling 到 Agent 技术框架，补充环境更新的理解。
+- 第6章补充：[AI: 从“人工”智能(Artificial Intelligence) 到“自主”智能 (Autonomous Intelligence)](https://sangjitao.github.io/AGI-on-the-Horizon/rsi.html)，沿着人工设计到自主内生的线索，讨论规则、表示、任务、反馈与训练系统。
 
 欢迎在 [Issues](https://github.com/sangjitao/AGI-on-the-Horizon/issues) 提供资料或讨论书中的分析；勘误请尽量注明页码、原文、问题和可核对的依据。
 

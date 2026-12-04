@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f8fb">
-  <meta name="description" content="回看《当AGI来敲门》6.4节：智能体环境的持续学习，从环境 scaling 到 Agent 技术框架。">
-  <title>回看：智能体环境的持续学习｜当AGI来敲门</title>
+  <meta name="description" content="回看《当AGI来敲门》6.4节：从模型、数据和测试时计算的扩展，走向面向 Agent 交互环境的扩展。">
+  <title>回看：从模型扩展到环境扩展｜当AGI来敲门</title>
   <link rel="stylesheet" href="article.css?v=24">
 </head>
 <body>
@@ -12,21 +12,27 @@
   <header><div class="wrap nav"><a class="brand" href="index.html">当AGI来敲门</a><a class="back" href="index.html#updates">返回持续更新 ↗</a></div></header>
   <main id="main" class="wrap">
     <p class="eyebrow">6.4「Agent 的发展」· 回看</p>
-    <h1 class="article-title">回看：智能体环境的持续学习</h1>
-    <p class="dek">从环境 scaling 到系统层的持续学习，补充书中对 Agent“下半场”的讨论。</p>
+    <h1 class="article-title">回看：从模型扩展到环境扩展</h1>
+    <p class="dek">重新审视 Agent 的“下半场”：能力增长的对象，正在从模型本身扩展到模型、任务环境与运行 Harness 组成的完整系统。</p>
     <div class="meta">桑基韬 · 2026 年 12 月</div>
     <article class="article-body">
+      <p>写作 6.4 节时，我试图说明一个变化：大模型获得能力的方式，正在从把更多能力内化到参数中，转向让模型在系统中持续行动、获得反馈并完成任务。回头看，这个变化还可以从“扩展什么”来理解。过去几年被反复讨论的是模型、数据和推理计算的扩展；对于需要长期运行、持续调用工具并与外部世界交互的 Agent，下一步还需要扩展它所处的环境。</p>
+
       <h2>从模型 scaling 到环境 scaling</h2>
       <figure class="figure source-figure wide-figure"><img src="assets/updates/scaling.png?v=3" width="1328" height="139" alt="模型规模、数据、推理时计算与环境的 scaling 路线" loading="lazy"></figure>
-      <p>智能体通过与环境交互获得训练经验。环境的规模与质量，决定了它能遇到什么任务，以及能否得到有效反馈。</p>
+      <p>Transformer 架构出现后，增加参数规模、训练计算量和网络深度，成为提升模型表示与建模能力的重要途径。随后，自监督学习让模型能够从海量文本、图像、视频和代码中学习，数据规模由此成为另一个关键变量。o1、DeepSeek-R1 等推理模型出现后，模型还可以在回答问题时投入更多测试时计算，通过更长的思考、搜索和验证换取更可靠的结果。</p>
+      <p>这几种扩展并不是彼此替代的阶段，但它们共同改变了人们理解模型能力的方式：能力不再只来自某个固定的模型结构，也取决于训练使用了多少数据，以及推理阶段能够投入多少计算。Agent 面对的问题又多了一层。它需要处理不同任务、工具、状态和约束组成的交互过程，在行动后观察结果，遇到异常时调整策略，并在较长时间内保持目标和状态的一致。</p>
+      <p>因此，Agent 需要的环境 scaling，规模不只意味着环境数量增加，也包括任务类型、状态变化、工具接口、反馈机制和异常情况的丰富。只有在足够多样、接近真实使用的环境中持续交互，训练出的能力才有机会从完成一次回答，发展为稳定完成一项长程任务的能力。</p>
 
-      <h2>Agent 技术框架</h2>
+      <h2>从模型本身转向完整系统</h2>
       <figure class="figure source-figure wide-figure"><img src="assets/updates/framework.png?v=3" width="820" height="409" alt="环境构建、RL 训练、智能体运行与持续学习的两层技术框架" loading="lazy"></figure>
-      <p>环境提供任务、状态和反馈；交互经验用于 RL 训练。Agent 运行产生的新经验，又可用于更新环境、模型和 Harness。</p>
+      <p>这也是我对 6.4 节需要补充的地方：对于 Agent，模型、任务环境和运行 Harness 应当放在同一个系统中考察。模型提供知识和推理能力，任务环境提供行动空间与反馈，Harness 则把模型接入真实执行过程，承担工具调用、任务分解、记忆管理、状态跟踪、权限控制和结果验证等工作。</p>
+      <p>这个系统可以从两个相互连接的层面理解。第一层是训练闭环：研究者构造任务环境，让 Agent 在其中执行任务并产生经验，再用强化学习等方法改进模型，同时设计 Harness，使这些能力能够在环境中稳定运行。第二层来自真实运行：Agent 在现实任务中留下新的轨迹、结果和用户反馈。这些经验可以更新模型的知识与行动能力，改进 Harness 中的 Skill、路由规则、验证器和权限边界，也可以暴露训练环境中缺失的任务和困难状态，推动环境继续扩展。</p>
+      <p>于是，训练、执行和持续改进连接成一个循环：任务环境产生经验，经验改进模型；Harness 支持可靠执行，执行反馈推动 Harness 演化；真实任务暴露能力缺口，能力缺口又推动环境更新。对 Agent 来说，运行过程本身也成为训练系统的一部分。</p>
 
-      <h2>“下半场”的公式</h2>
-      <figure class="figure source-figure wide-figure"><img src="assets/updates/analogy.png?v=3" width="1090" height="669" alt="Agent 下半场的公式和汽车类比：模型、运行支持与任务环境" loading="lazy"></figure>
-      <p>式中的 Env 指任务环境，CL 指持续学习。汽车类比中，模型对应发动机，Harness 对应整车的运行支持，环境对应道路。运行经验可用于修订这三个部分。</p>
+      <h2>持续学习的对象正在扩大</h2>
+      <p>这使持续学习的含义发生了变化。它当然仍然可以表现为模型参数、知识和行动策略的更新，但在 Agent 系统中，经验还会沉淀为 Skill、记忆、工具使用策略、路由规则、验证器和权限边界。环境也会根据真实运行中发现的失败模式，补充新的任务、状态和反馈机制。</p>
+      <p>回看 6.4 节，我更愿意把 Agent 的“下半场”理解为一次系统边界的移动：研究对象从模型本身，扩展到模型、Harness 与任务环境之间的协同。模型能力决定系统能够处理什么，Harness 决定这些能力能否被稳定调用，环境则决定系统能否在足够丰富的反馈中继续学习。三者共同构成 Agent 从一次性执行走向长期运行的基础。</p>
     </article>
     <div class="related"><a href="index.html#read-two">阅读原书 6.4 节选篇 →</a><a href="rsi.html">AI: 从“人工”智能到“自主”智能 →</a></div>
   </main>
